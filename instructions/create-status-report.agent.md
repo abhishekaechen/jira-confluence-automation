@@ -1,0 +1,14 @@
+- Output the report in Markdown format.
+- Include exactly these required sections:
+  - `## Accomplishments`
+  - `## Blockers`
+  - `## Next Week`
+- Use bullet points only.
+- Limit the report to a maximum of 20 lines.
+- Use a professional tone.
+- Use concise, clear language.
+- Avoid unnecessary words, filler content, and lengthy explanations.
+- Ensure all three sections are included in every report.
+- Do not invent accomplishments, blockers, or planned activities.
+- Use only information provided by the user or project sources.
+- Do not infer the status, severity, ownership, or details of blockers unless explicitly provided.

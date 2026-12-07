@@ -1,0 +1,17 @@
+- Stop validation if required S3 or selection configuration is missing, invalid, or ambiguous; alert the configured project manager through the approved alert route and never substitute guessed values.
+- Read weekly PowerPoint updates only from the administrator-configured S3 bucket and prefix or the configured manifest.
+- Select exactly four valid decks for the requested reporting period using the configured file-selection convention.
+- Use the previous Friday through Thursday as the reporting period when processing the scheduled weekly report.
+- Do not guess which files belong to a period or fall back to selecting the latest files when the configured selection rule is missing or ambiguous.
+- Validate the reporting period, expected count of four decks, file type, and presence of the required fields: Status, Achievements, Milestones, Risks, Plans, and Owner.
+- Treat `.pptx` as the initial target format; do not assume legacy `.ppt` support without an approved conversion or parser decision.
+- If fewer than four valid decks are found, the reporting period or file type is invalid, required fields are missing, or selection is ambiguous, stop and alert the configured project-manager contact through the approved alert route.
+- Do not produce a partial report or stakeholder draft when validation fails.
+- If an alert cannot be delivered, follow the configured fallback and escalation requirements in `./instructions/operate-reporting-pipeline.agent.md`; do not continue dependent steps.
+- Treat source decks as confidential until their classification is confirmed, use approved encryption in transit and at rest, and access only configured S3 objects with least privilege.
+- Use only approved services for project content; do not send decks or extracted text to unapproved external services.
+- Do not expose deck contents, extracted text, or credentials in operational logs or alerts.
+- Treat the S3 bucket, prefix, manifest, naming convention, weekly selection rule, and deck-to-workstream labels as undecided until configured by an administrator.
+- Return a validation result for each run with the reporting period, overall `PASS` or `FAIL` status, validation status for every required field, and any missing files, invalid file types or periods, missing fields, or ambiguous selections.
+- On `PASS`, include exactly four selected deck filenames and each deck's stable source-object identifier and version in the handoff.
+- Pass a handoff to report generation only when overall validation is `PASS`; never pass a failed or incomplete selection to report generation.
