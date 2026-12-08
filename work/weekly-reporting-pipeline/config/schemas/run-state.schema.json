@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RunState",
+  "type": "object",
+  "required": ["reporting_period", "source_objects", "selected_object_ids", "status", "idempotency_key"],
+  "properties": {
+    "reporting_period": {"type": "object"},
+    "source_objects": {"type": "array", "items": {"type": "object"}},
+    "selected_object_ids": {"type": "array", "items": {"type": "string"}},
+    "status": {"type": "string"},
+    "idempotency_key": {"type": "string"}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SanitizedError",
+  "type": "object",
+  "required": ["code", "category", "message"],
+  "properties": {
+    "code": {"type": "string"},
+    "category": {
+      "type": "string",
+      "enum": ["validation", "configuration", "transient", "permanent", "authentication"]
+    },
+    "message": {"type": "string"},
+    "field_or_object_key": {"type": ["string", "null"]}
+  },
+  "additionalProperties": false
+}

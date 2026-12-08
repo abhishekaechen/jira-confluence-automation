@@ -1,0 +1,38 @@
+{
+  "reporting_period": {
+    "start": "2026-11-27",
+    "end": "2026-12-03",
+    "timezone": "Asia/Kolkata"
+  },
+  "selection_mode": "manifest",
+  "selected_decks": [
+    {
+      "workstream": "Workstream A",
+      "filename": "workstream-a.pptx",
+      "object_id": "fixture://workstream-a.pptx",
+      "object_version": "v1",
+      "content_hash": "synthetic-hash-a"
+    },
+    {
+      "workstream": "Workstream B",
+      "filename": "workstream-b.pptx",
+      "object_id": "fixture://workstream-b.pptx",
+      "object_version": "v1",
+      "content_hash": "synthetic-hash-b"
+    },
+    {
+      "workstream": "Workstream C",
+      "filename": "workstream-c.pptx",
+      "object_id": "fixture://workstream-c.pptx",
+      "object_version": "v1",
+      "content_hash": "synthetic-hash-c"
+    },
+    {
+      "workstream": "Workstream D",
+      "filename": "workstream-d.pptx",
+      "object_id": "fixture://workstream-d.pptx",
+      "object_version": "v1",
+      "content_hash": "synthetic-hash-d"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SourceCitation",
+  "type": "object",
+  "required": ["deck_name", "slide_position", "source_field"],
+  "properties": {
+    "deck_name": {"type": "string"},
+    "slide_position": {"type": ["integer", "null"], "minimum": 1},
+    "source_field": {"type": "string", "enum": ["Status", "Achievements", "Milestones", "Risks", "Plans", "Owner"]}
+  },
+  "additionalProperties": false
+}

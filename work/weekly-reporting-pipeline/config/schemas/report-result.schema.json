@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ReportResult",
+  "type": "object",
+  "required": ["status", "rag_status", "claims", "missing_information"],
+  "properties": {
+    "status": {"type": "string", "enum": ["not_generated", "ready"]},
+    "rag_status": {"type": "string", "enum": ["suggested"]},
+    "claims": {"type": "array", "items": {"type": "object"}},
+    "missing_information": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Claim",
+  "type": "object",
+  "required": ["text", "field", "deck_name", "slide_position", "classification", "inferred_progress"],
+  "properties": {
+    "text": {"type": ["string", "null"]},
+    "field": {"type": "string", "enum": ["Status", "Achievements", "Milestones", "Risks", "Plans", "Owner"]},
+    "deck_name": {"type": "string"},
+    "slide_position": {"type": ["integer", "null"], "minimum": 1},
+    "classification": {"type": "string", "enum": ["explicit_fact", "model_summary", "missing"]},
+    "inferred_progress": {"type": "boolean"}
+  },
+  "additionalProperties": false
+}

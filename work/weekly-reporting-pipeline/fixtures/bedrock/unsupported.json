@@ -1,0 +1,17 @@
+{
+  "unsupported": true,
+  "executive_summary": "Unsupported claim fixture",
+  "milestones": [],
+  "completed": ["Invented progress"],
+  "planned": [],
+  "risks": [],
+  "rag_status": "suggested",
+  "claims": [
+    {
+      "text": "Claim without source",
+      "deck_name": null,
+      "slide_position": null,
+      "classification": "model_summary"
+    }
+  ]
+}

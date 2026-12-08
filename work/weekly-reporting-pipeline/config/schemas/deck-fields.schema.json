@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DeckFields",
+  "type": "object",
+  "required": ["Status", "Achievements", "Milestones", "Risks", "Plans", "Owner"],
+  "properties": {
+    "Status": {"type": ["string", "null"]},
+    "Achievements": {"type": ["string", "null"]},
+    "Milestones": {"type": ["string", "null"]},
+    "Risks": {"type": ["string", "null"]},
+    "Plans": {"type": ["string", "null"]},
+    "Owner": {"type": ["string", "null"]}
+  },
+  "additionalProperties": false
+}

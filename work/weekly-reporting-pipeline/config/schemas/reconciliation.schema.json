@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ReconciliationState",
+  "type": "object",
+  "required": ["classification"],
+  "properties": {
+    "classification": {
+      "type": "string",
+      "enum": ["added", "deleted", "replaced", "changed", "unchanged", "ambiguous"]
+    }
+  },
+  "additionalProperties": false
+}

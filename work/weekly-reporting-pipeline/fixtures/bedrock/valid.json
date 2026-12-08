@@ -1,0 +1,18 @@
+{
+  "executive_summary": "Synthetic executive summary",
+  "milestones": ["Synthetic milestone"],
+  "completed": ["Synthetic completed work"],
+  "planned": ["Synthetic planned work"],
+  "risks": ["Synthetic risk"],
+  "rag_status": "suggested",
+  "evidence": ["Synthetic evidence"],
+  "rationale": "Synthetic rationale",
+  "claims": [
+    {
+      "text": "Synthetic claim",
+      "deck_name": "Workstream A",
+      "slide_position": 1,
+      "classification": "explicit_fact"
+    }
+  ]
+}

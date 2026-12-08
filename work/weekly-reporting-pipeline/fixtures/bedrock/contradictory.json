@@ -1,0 +1,10 @@
+{
+  "contradictory": true,
+  "executive_summary": "Contradictory fixture",
+  "milestones": ["Complete"],
+  "completed": ["Not started"],
+  "planned": [],
+  "risks": [],
+  "rag_status": "suggested",
+  "claims": []
+}

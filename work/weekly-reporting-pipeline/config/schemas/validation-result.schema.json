@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ValidationResult",
+  "type": "object",
+  "required": ["status", "reporting_period", "selected_decks", "validation_errors", "missing_fields"],
+  "properties": {
+    "status": {"type": "string", "enum": ["pass", "fail", "ambiguous"]},
+    "reporting_period": {
+      "type": "object",
+      "required": ["start", "end", "timezone"],
+      "properties": {
+        "start": {"type": "string", "format": "date"},
+        "end": {"type": "string", "format": "date"},
+        "timezone": {"const": "Asia/Kolkata"}
+      }
+    },
+    "selected_decks": {"type": "array", "items": {"type": "object"}},
+    "validation_errors": {"type": "array", "items": {"type": "string"}},
+    "missing_fields": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": false
+}

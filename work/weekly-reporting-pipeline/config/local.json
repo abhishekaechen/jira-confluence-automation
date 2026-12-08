@@ -1,0 +1,35 @@
+{
+  "reporting_period": {
+    "mode": "previous_friday_thursday",
+    "timezone": "Asia/Kolkata"
+  },
+  "deck_format": ".pptx",
+  "required_fields": [
+    "Status",
+    "Achievements",
+    "Milestones",
+    "Risks",
+    "Plans",
+    "Owner"
+  ],
+  "workstream_slots": [
+    "Workstream A",
+    "Workstream B",
+    "Workstream C",
+    "Workstream D"
+  ],
+  "project_name": null,
+  "team_name": null,
+  "pdf_branding": null,
+  "fixture_directories": {
+    "positive": "fixtures/pptx/positive",
+    "negative": "fixtures/pptx/negative",
+    "manifests": "fixtures/manifests",
+    "snapshots": "fixtures/snapshots"
+  },
+  "test_settings": {
+    "network_access": false,
+    "cloud_sdk_access": false,
+    "synthetic_data_only": true
+  }
+}
