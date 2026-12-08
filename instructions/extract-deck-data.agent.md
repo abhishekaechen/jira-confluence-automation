@@ -1,0 +1,6 @@
+- Use this utility when extracting status fields and slide citations from one PowerPoint update deck.
+- From the repository root, run `python tools/extract_deck_data.py <input_file>`, where `<input_file>` is the path to one `.pptx` file. No other command-line arguments are supported.
+- The JSON output contains all six required field keys (`Status`, `Achievements`, `Milestones`, `Risks`, `Plans`, and `Owner`). Each field contains a list of `{ "value", "slide_position" }` records; slide positions are 1-based. `workstream_candidates` lists workstream labels found in the deck.
+- Treat `status: "pass"` as all six fields being present. For `status: "fail"`, report `missing_fields` and `validation_errors`; do not infer missing values. An invalid, unreadable, or unsupported input returns a JSON `error`.
+- Exit code `0` indicates complete extraction; exit code `1` indicates missing fields or an input error. Preserve the JSON output when reporting failures.
+- Example: `python tools/extract_deck_data.py work/weekly-reporting-pipeline/fixtures/pptx/positive/workstream-a.pptx`

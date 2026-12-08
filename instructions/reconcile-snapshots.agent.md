@@ -1,0 +1,7 @@
+- Use this utility to compare a previous JSON object snapshot with a current snapshot.
+- From the repository root, run `python tools/reconcile_snapshots.py <previous_snapshot> <current_snapshot>` with exactly two positional file paths.
+- Each input must be a JSON object containing `reporting_period` with ISO `start` and `end` dates and an `objects` JSON object mapping object identifiers to metadata. For matching identifiers, `object_version` and `content_hash` are required for an unambiguous comparison; missing metadata is classified as ambiguous.
+- The JSON output contains `status`, both reporting periods, a `summary` count for each classification, and `records` with each `object_id` and its lowercase classification: `added`, `deleted`, `replaced`, `changed`, `unchanged`, or `ambiguous`.
+- An identifier present only in the current snapshot is `added`; one present only in the previous snapshot is `deleted`. For matching identifiers, a changed version is `replaced`; the same version with a changed content hash is `changed`; matching version and hash is `unchanged`.
+- Exit code `0` means all records were reconciled without ambiguity. Exit code `1` means an input error or at least one ambiguous record; preserve the JSON output and correct the input metadata before relying on the result.
+- Example: `python tools/reconcile_snapshots.py work/weekly-reporting-pipeline/fixtures/snapshots/previous-2026-12-03.json work/weekly-reporting-pipeline/fixtures/snapshots/current-2026-12-03.json`

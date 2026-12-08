@@ -1,0 +1,37 @@
+{
+  "reporting_period": {
+    "start": "2026-11-27",
+    "end": "2026-12-03",
+    "timezone": "Asia/Kolkata"
+  },
+  "objects": {
+    "fixture://workstream-a.pptx": {
+      "key": "fixture://workstream-a.pptx",
+      "object_version": "v1",
+      "etag": "synthetic-etag-a",
+      "modification_time": "2026-12-03T16:30:00+05:30",
+      "content_hash": "synthetic-hash-a"
+    },
+    "fixture://workstream-b.pptx": {
+      "key": "fixture://workstream-b.pptx",
+      "object_version": "v2",
+      "etag": "synthetic-etag-b-v2",
+      "modification_time": "2026-12-03T17:00:00+05:30",
+      "content_hash": "synthetic-hash-b-v2"
+    },
+    "fixture://workstream-c.pptx": {
+      "key": "fixture://workstream-c.pptx",
+      "object_version": "v1",
+      "etag": "synthetic-etag-c-v2",
+      "modification_time": "2026-12-03T17:05:00+05:30",
+      "content_hash": "synthetic-hash-c-v2"
+    },
+    "fixture://workstream-d.pptx": {
+      "key": "fixture://workstream-d.pptx",
+      "object_version": "v1",
+      "etag": "synthetic-etag-d",
+      "modification_time": "2026-12-03T16:45:00+05:30",
+      "content_hash": "synthetic-hash-d"
+    }
+  }
+}
