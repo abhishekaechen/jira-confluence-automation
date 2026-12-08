@@ -25,7 +25,7 @@ Phase 0A prepares the local environment, dependencies, contracts, synthetic fixt
 
 Core Features may start only after the P0A-18 gate passes. AWS and Microsoft 365 integration remain blocked until Phase 0B passes.
 
-#### P0A-01 - Inspect the repository structure
+#### P0A-01 - Inspect the repository structure [Custom Skill]
 
 - **Status:** PASSED - Repository structure and Python/test conventions were inspected; no file changes are required for this status evidence.
 
@@ -37,7 +37,7 @@ Core Features may start only after the P0A-18 gate passes. AWS and Microsoft 365
   - Source, test, fixture, and configuration locations are documented.
   - Conflicting package-management conventions are identified before dependencies are selected.
 
-#### P0A-02 - Verify the actual Python and pip versions
+#### P0A-02 - Verify the actual Python and pip versions [Custom Skill]
 
 - **Status:** PASSED - Captured terminal evidence: Python 3.12.10 and pip 25.0.1.
 
@@ -52,7 +52,7 @@ Core Features may start only after the P0A-18 gate passes. AWS and Microsoft 365
   - Previously documented or assumed values are not accepted as verification evidence.
   - Dependency compatibility is evaluated against the detected versions rather than a placeholder target.
 
-#### P0A-03 - Create an isolated virtual environment
+#### P0A-03 - Create an isolated virtual environment [Custom Skill]
 
 - **Status:** PASSED - `.venv` is present and isolated; root `.gitignore` contains `.venv/`.
 
@@ -66,7 +66,7 @@ Core Features may start only after the P0A-18 gate passes. AWS and Microsoft 365
   - `.venv` is excluded from source control.
   - Environment creation and test commands require no AWS or Microsoft 365 credentials.
 
-#### P0A-04 - Select the PowerPoint extraction dependency
+#### P0A-04 - Select the PowerPoint extraction dependency [Custom Skill]
 
 - **Status:** PASSED - `python-pptx==1.0.2` is documented and installed successfully.
 
@@ -84,7 +84,7 @@ Core Features may start only after the P0A-18 gate passes. AWS and Microsoft 365
   - `.ppt` support is excluded unless an administrator decision explicitly approves conversion or a parser.
   - Compatibility with the actual Python version detected and verified in P0A-02 is verified.
 
-#### P0A-05 - Select the PDF generation dependency
+#### P0A-05 - Select the PDF generation dependency [Custom Skill]
 
 - **Status:** PASSED - `reportlab==5.1.3` is documented and installed successfully.
 
@@ -100,7 +100,7 @@ Core Features may start only after the P0A-18 gate passes. AWS and Microsoft 365
   - Compatibility with the actual Python version detected and verified in P0A-02 is verified.
   - Package-size and native-dependency verification is explicitly deferred to a later cloud-readiness requirement.
 
-#### P0A-06 - Select the testing framework and data helpers
+#### P0A-06 - Select the testing framework and data helpers [Custom Skill]
 
 - **Status:** PASSED - Python unittest and approved standard-library helpers are demonstrated; pytest is not installed.
 
@@ -115,7 +115,7 @@ Core Features may start only after the P0A-18 gate passes. AWS and Microsoft 365
   - Test and runtime dependency groups are distinguishable.
   - The test command is `python -m unittest discover -s tests -p "test*.py"`.
 
-#### P0A-07 - Define dependency, package, and version policy
+#### P0A-07 - Define dependency, package, and version policy [Custom Skill]
 
 - **Status:** PASSED - Production and development requirement files exist; `pip check` reports no broken requirements.
 
@@ -135,7 +135,7 @@ Core Features may start only after the P0A-18 gate passes. AWS and Microsoft 365
   - Installation uses `python -m pip install -r requirements.txt`.
   - Dependency validation uses `python -m pip check`.
 
-#### P0A-08 - Define local project configuration
+#### P0A-08 - Define local project configuration [Custom Skill]
 
 - **Status:** PASSED - Local allowlist, recursive sensitive/cloud-key rejection, and exactly four distinct workstream slots are implemented and tested.
 
@@ -153,7 +153,7 @@ Core Features may start only after the P0A-18 gate passes. AWS and Microsoft 365
   - Local configuration is serialized and validated without AWS SDKs or network access.
   - The contract structure is reusable by later cloud configuration while cloud-specific values remain in P0B.
 
-#### P0A-09 - Define reporting-period and selection contracts
+#### P0A-09 - Define reporting-period and selection contracts [Custom Skill]
 
 - **Status:** PASSED - Asia/Kolkata period boundaries, manifest/date-prefix selection, original offset validation, and rejection tests are demonstrated.
 
@@ -175,7 +175,7 @@ Core Features may start only after the P0A-18 gate passes. AWS and Microsoft 365
   - Deleted files are detected by comparing the current file set with the previous manifest/snapshot rather than by latest-file selection.
   - Invalid periods, mismatched reporting periods, duplicate object keys, duplicate workstreams, and ambiguous candidate sets are rejected.
 
-#### P0A-10 - Define shared data contracts and schemas
+#### P0A-10 - Define shared data contracts and schemas [Custom Skill]
 
 - **Status:** PASSED - Eight JSON schema files parse and cover deck fields, claims, citations, validation, report, run state, reconciliation, and sanitized errors.
 
@@ -198,7 +198,7 @@ Core Features may start only after the P0A-18 gate passes. AWS and Microsoft 365
   - Report-model schemas distinguish explicitly reported facts from model-generated summaries and keep RAG status suggestion-only.
   - Schemas round-trip deterministically through JSON and do not require cloud SDK types or external network clients.
 
-#### P0A-11 - Prepare synthetic four-workstream fixtures
+#### P0A-11 - Prepare synthetic four-workstream fixtures [Custom Skill]
 
 - **Status:** PASSED - Four positive `.pptx` fixtures and dedicated negative fixtures are present; the suite exercises selection and validation behavior.
 
@@ -216,7 +216,7 @@ Core Features may start only after the P0A-18 gate passes. AWS and Microsoft 365
   - Negative fixtures cover fewer than four decks, missing fields, invalid file type, wrong period, duplicate workstreams/decks, extra candidates, corrupt files, and ambiguity.
   - All fixtures contain synthetic data and no real confidential project content.
 
-#### P0A-12 - Implement a local manifest/snapshot reconciliation adapter
+#### P0A-12 - Implement a local manifest/snapshot reconciliation adapter [Custom Skill]
 
 - **Status:** PASSED - Added, Deleted, Replaced, Changed, Unchanged, Ambiguous, and initialization classifications are implemented and tested.
 
@@ -239,7 +239,7 @@ Core Features may start only after the P0A-18 gate passes. AWS and Microsoft 365
   - Positive and negative reconciliation fixtures cover added, deleted, unchanged, changed, replaced, ambiguous, and missing-snapshot cases.
   - Sanitized reconciliation results contain no deck text or credentials.
 
-#### P0A-13 - Define the local S3-like object discovery adapter
+#### P0A-13 - Define the local S3-like object discovery adapter [Custom Skill]
 
 - **Status:** PASSED - Implemented a filesystem-backed local object store with metadata/content separation, manifest/date-prefix selection, reconciliation support, and no network dependencies.
 
@@ -261,7 +261,7 @@ Core Features may start only after the P0A-18 gate passes. AWS and Microsoft 365
   - Positive scenarios cover valid manifest and date-prefix selection.
   - Negative scenarios cover missing/extra/duplicate/ambiguous candidates, manifest-period mismatch, out-of-prefix manifests, missing snapshots, unreadable metadata, and `.ppt` candidates.
 
-#### P0A-14 - Define the local Bedrock-like response adapter
+#### P0A-14 - Define the local Bedrock-like response adapter [Custom Skill]
 
 - **Status:** PASSED - Implemented deterministic JSON response fixtures and validation for valid, malformed, incomplete, unsupported, contradictory, and oversized responses.
 
@@ -280,7 +280,7 @@ Core Features may start only after the P0A-18 gate passes. AWS and Microsoft 365
   - No external model call, HTTP client, project-content transmission, or Bedrock SDK is used.
   - Fixture text is synthetic and never logged as sensitive source content.
 
-#### P0A-15 - Define the local Microsoft Graph-like adapter
+#### P0A-15 - Define the local Microsoft Graph-like adapter [Custom Skill]
 
 - **Status:** PASSED - Implemented synthetic draft/alert JSON contracts with no send method, HTTP implementation, authentication, or network capability.
 
@@ -298,7 +298,7 @@ Core Features may start only after the P0A-18 gate passes. AWS and Microsoft 365
   - Responses use P0A-10 sanitized-error and outcome structures.
   - Positive scenarios create local draft/alert records; negative scenarios reject invalid or sensitive data and never attempt delivery.
 
-#### P0A-16 - Define the local run-state and idempotency adapter
+#### P0A-16 - Define the local run-state and idempotency adapter [Custom Skill]
 
 - **Status:** PASSED - Implemented deterministic sorted idempotency-key generation from reporting period, source keys, immutable versions, and content hashes.
 
@@ -319,7 +319,7 @@ Core Features may start only after the P0A-18 gate passes. AWS and Microsoft 365
 - **Positive scenarios:** first run, unchanged rerun, changed content hash, changed immutable version, and period boundary changes.
 - **Negative scenarios:** missing reporting period, missing source keys/versions/hashes, conflicting source metadata, duplicate draft creation, and run records containing prohibited content.
 
-#### P0A-17 - Prepare the repeatable local testing framework
+#### P0A-17 - Prepare the repeatable local testing framework [Custom Skill]
 
 - **Status:** PASSED - Comprehensive adapter and security tests execute under Python unittest; 40 tests pass and `pip check` passes.
 
@@ -343,7 +343,7 @@ Core Features may start only after the P0A-18 gate passes. AWS and Microsoft 365
   - Tests verify no network access or cloud credentials are used by local adapters.
   - Skipped, failed, or errored mandatory security or network-isolation tests make P0A-17 fail.
 
-#### P0A-18 - Phase 0A gate: verify local development readiness
+#### P0A-18 - Phase 0A gate: verify local development readiness [Custom Skill]
 
 - **Status:** PASSED - P0A-01 through P0A-17 have supporting evidence, the test suite passes, and no network/cloud/send capability is implemented.
 
@@ -380,49 +380,49 @@ AWS, Microsoft 365, and Bedrock integration cannot start until this gate is appr
 
 #### Cloud administrator decision blockers
 
-- [ ] **Administrator decision:** Confirm the approved AWS account and region.
-- [ ] **Administrator decision:** Confirm the S3 bucket, prefix, naming convention, manifest format, and weekly file-selection rule.
-- [ ] **Administrator decision:** Confirm the daily refresh time and behavior for changed or replaced source decks.
-- [ ] **Administrator decision:** Confirm the Friday 4:00 PM Asia/Kolkata schedule and timezone configuration.
-- [ ] **Administrator decision:** Confirm stakeholder recipient addresses, the project-manager mailbox, and alert recipient.
-- [ ] **Administrator decision:** Confirm Microsoft Graph authentication mode, mailbox restrictions, and permissions for draft creation and alert email.
-- [ ] **Administrator decision:** Confirm the permitted Amazon Bedrock model and region.
-- [ ] **Administrator decision:** Confirm RAG thresholds and organization-specific status rules.
-- [ ] **Administrator decision:** Confirm alert, retry, notification, escalation, and recovery behavior.
-- [ ] **Administrator decision:** Confirm data classification and permitted handling of source decks and generated reports.
-- [ ] **Administrator decision:** Confirm PDF artifact retention, generated-report cleanup, Lambda-log retention, and dead-letter retention.
-- [ ] Confirm the target Python Lambda runtime and supported package constraints.
+- [ ] [Custom Skill] **Administrator decision:** Confirm the approved AWS account and region.
+- [ ] [Custom Skill] **Administrator decision:** Confirm the S3 bucket, prefix, naming convention, manifest format, and weekly file-selection rule.
+- [ ] [Custom Skill] **Administrator decision:** Confirm the daily refresh time and behavior for changed or replaced source decks.
+- [ ] [Custom Skill] **Administrator decision:** Confirm the Friday 4:00 PM Asia/Kolkata schedule and timezone configuration.
+- [ ] [Custom Skill] **Administrator decision:** Confirm stakeholder recipient addresses, the project-manager mailbox, and alert recipient.
+- [ ] [Custom Skill] **Administrator decision:** Confirm Microsoft Graph authentication mode, mailbox restrictions, and permissions for draft creation and alert email.
+- [ ] [Custom Skill] **Administrator decision:** Confirm the permitted Amazon Bedrock model and region.
+- [ ] [Custom Skill] **Administrator decision:** Confirm RAG thresholds and organization-specific status rules.
+- [ ] [Custom Skill] **Administrator decision:** Confirm alert, retry, notification, escalation, and recovery behavior.
+- [ ] [Custom Skill] **Administrator decision:** Confirm data classification and permitted handling of source decks and generated reports.
+- [ ] [Custom Skill] **Administrator decision:** Confirm PDF artifact retention, generated-report cleanup, Lambda-log retention, and dead-letter retention.
+- [ ] [Custom Skill] Confirm the target Python Lambda runtime and supported package constraints.
 
 #### Cloud environment and repository setup
 
-- [ ] Establish a test AWS environment with isolated S3 objects and non-production mailboxes.
-- [ ] Establish a test Bedrock configuration or controlled test substitute.
-- [ ] Configure AWS Secrets Manager or an approved secrets store.
-- [ ] Define least-privilege IAM roles for refresh, report generation, Bedrock, S3, secrets, logs, and Graph credentials.
-- [ ] Add infrastructure configuration for Lambda functions, EventBridge schedules, IAM roles, and logging.
-- [ ] Add infrastructure configuration for CloudWatch metrics, alarms, and dead-letter or equivalent recovery resources.
-- [ ] Select and add AWS SDK, Bedrock Runtime, Microsoft Graph, and cloud integration dependencies.
-- [ ] Define cloud dependency versions, Lambda bundle constraints, timeout, memory, and ephemeral-storage requirements.
-- [ ] Configure test S3 objects and non-production Graph/Outlook test destinations.
-- [ ] Configure environment-specific cloud configuration without embedding secrets.
+- [ ] [Custom Skill] Establish a test AWS environment with isolated S3 objects and non-production mailboxes.
+- [ ] [Custom Skill] Establish a test Bedrock configuration or controlled test substitute.
+- [ ] [Custom Skill] Configure AWS Secrets Manager or an approved secrets store.
+- [ ] [Custom Skill] Define least-privilege IAM roles for refresh, report generation, Bedrock, S3, secrets, logs, and Graph credentials.
+- [ ] [Custom Skill] Add infrastructure configuration for Lambda functions, EventBridge schedules, IAM roles, and logging.
+- [ ] [Custom Skill] Add infrastructure configuration for CloudWatch metrics, alarms, and dead-letter or equivalent recovery resources.
+- [ ] [Custom Skill] Select and add AWS SDK, Bedrock Runtime, Microsoft Graph, and cloud integration dependencies.
+- [ ] [Custom Skill] Define cloud dependency versions, Lambda bundle constraints, timeout, memory, and ephemeral-storage requirements.
+- [ ] [Custom Skill] Configure test S3 objects and non-production Graph/Outlook test destinations.
+- [ ] [Custom Skill] Configure environment-specific cloud configuration without embedding secrets.
 
 #### Cloud configuration contracts
 
-- [ ] Define cloud configuration schemas for AWS region, S3 location and selection, schedule, recipients, Bedrock, alerts, retry, retention, and recovery.
-- [ ] Implement environment-specific cloud configuration validation that fails before processing when required values are missing.
-- [ ] Implement redacted secret loading from AWS Secrets Manager or the approved equivalent.
-- [ ] Verify that no credential, tenant, mailbox, or source data secret is stored in source control or sample configuration.
-- [ ] Define shared structures for cloud run state, selected S3 object versions, error categories, and idempotency records.
+- [ ] [Custom Skill] Define cloud configuration schemas for AWS region, S3 location and selection, schedule, recipients, Bedrock, alerts, retry, retention, and recovery.
+- [ ] [Custom Skill] Implement environment-specific cloud configuration validation that fails before processing when required values are missing.
+- [ ] [Custom Skill] Implement redacted secret loading from AWS Secrets Manager or the approved equivalent.
+- [ ] [Custom Skill] Verify that no credential, tenant, mailbox, or source data secret is stored in source control or sample configuration.
+- [ ] [Custom Skill] Define shared structures for cloud run state, selected S3 object versions, error categories, and idempotency records.
 
 #### Phase 0B gate - cloud integration approval
 
-- [ ] Verify that all cloud administrator decisions are recorded and approved or have a documented implementation default.
-- [ ] Verify that test AWS, S3, Bedrock, and Microsoft Graph resources are reachable from the implementation environment.
-- [ ] Verify that least-privilege roles and Secrets Manager access are available.
-- [ ] Verify that cloud configuration validation and secret loading work for every environment.
-- [ ] Verify that selected dependencies support the target Lambda runtime and approved `.pptx` or `.ppt` format.
-- [ ] Verify that CloudWatch, schedules, alarms, and dead-letter or equivalent recovery resources can be provisioned.
-- [ ] Verify that no credential, tenant, mailbox, or source data secret is stored in source control or sample configuration.
+- [ ] [Custom Skill] Verify that all cloud administrator decisions are recorded and approved or have a documented implementation default.
+- [ ] [Custom Skill] Verify that test AWS, S3, Bedrock, and Microsoft Graph resources are reachable from the implementation environment.
+- [ ] [Custom Skill] Verify that least-privilege roles and Secrets Manager access are available.
+- [ ] [Custom Skill] Verify that cloud configuration validation and secret loading work for every environment.
+- [ ] [Custom Skill] Verify that selected dependencies support the target Lambda runtime and approved `.pptx` or `.ppt` format.
+- [ ] [Custom Skill] Verify that CloudWatch, schedules, alarms, and dead-letter or equivalent recovery resources can be provisioned.
+- [ ] [Custom Skill] Verify that no credential, tenant, mailbox, or source data secret is stored in source control or sample configuration.
 
 ## 2. Core Features
 
@@ -432,92 +432,92 @@ Core Features may start after Phase 0A approval. Core work must use local implem
 
 #### Reporting period and configuration
 
-- [ ] Implement a reporting-period value object or function that calculates the previous Friday through Thursday window.
-- [ ] Implement configuration loading for S3 location, prefix, file-selection convention, workstream labels, project/team names, recipients, and report settings.
-- [ ] Define and implement an object-selection abstraction that the local core can test independently of AWS.
-- [ ] Implement object metadata capture for object key, version, ETag or equivalent identifier, and modification time.
-- [ ] Implement manifest support or configured date-based prefix selection as the canonical file-selection approach.
-- [ ] Implement deterministic selection for exactly four valid weekly decks.
+- [ ] [Custom Skill] Implement a reporting-period value object or function that calculates the previous Friday through Thursday window.
+- [ ] [Custom Skill] Implement configuration loading for S3 location, prefix, file-selection convention, workstream labels, project/team names, recipients, and report settings.
+- [ ] [Custom Skill] Define and implement an object-selection abstraction that the local core can test independently of AWS.
+- [ ] [Custom Skill] Implement object metadata capture for object key, version, ETag or equivalent identifier, and modification time.
+- [ ] [Custom Skill] Implement manifest support or configured date-based prefix selection as the canonical file-selection approach.
+- [ ] [Custom Skill] Implement deterministic selection for exactly four valid weekly decks.
 
 #### Deck extraction and validation
 
-- [ ] Implement `.pptx` deck text and field extraction.
-- [ ] Implement legacy `.ppt` handling only if approved and only with a documented conversion or parser decision.
-- [ ] Validate reporting-period membership for selected deck objects.
-- [ ] Validate the expected deck count, file type, and required template fields:
+- [ ] [Custom Skill] Implement `.pptx` deck text and field extraction.
+- [ ] [Custom Skill] Implement legacy `.ppt` handling only if approved and only with a documented conversion or parser decision.
+- [ ] [Custom Skill] Validate reporting-period membership for selected deck objects.
+- [ ] [Custom Skill] Validate the expected deck count, file type, and required template fields:
   - Status
   - Achievements
   - Milestones
   - Risks
   - Plans
   - Owner
-- [ ] Preserve slide numbers and source references for each extracted claim.
-- [ ] Detect missing fields and classify them as missing information rather than inferred progress.
-- [ ] Detect duplicate updates and ambiguous or extra candidate files.
-- [ ] Stop validation safely when a deck is invalid or ambiguous.
-- [ ] Produce structured, non-sensitive validation results for operational logging.
-- [ ] Implement a canonical claim/citation model shared by extraction, Bedrock validation, PDF rendering, and tests.
-- [ ] Define and implement refresh behavior for changed or replaced objects.
+- [ ] [Custom Skill] Preserve slide numbers and source references for each extracted claim.
+- [ ] [Custom Skill] Detect missing fields and classify them as missing information rather than inferred progress.
+- [ ] [Custom Skill] Detect duplicate updates and ambiguous or extra candidate files.
+- [ ] [Custom Skill] Stop validation safely when a deck is invalid or ambiguous.
+- [ ] [Custom Skill] Produce structured, non-sensitive validation results for operational logging.
+- [ ] [Custom Skill] Implement a canonical claim/citation model shared by extraction, Bedrock validation, PDF rendering, and tests.
+- [ ] [Custom Skill] Define and implement refresh behavior for changed or replaced objects.
 
 #### Refresh core interface
 
-- [ ] **Core interface:** Implement newly added or changed object discovery behind an abstraction, initially backed by local fixtures or a test adapter.
-- [ ] Implement refresh validation that accepts or rejects deck objects without generating a stakeholder report.
-- [ ] Implement reconciliation of objects changed or replaced after daily refresh and before weekly report generation.
-- [ ] Revalidate the selected deck set immediately before report generation.
+- [ ] [Custom Skill] **Core interface:** Implement newly added or changed object discovery behind an abstraction, initially backed by local fixtures or a test adapter.
+- [ ] [Custom Skill] Implement refresh validation that accepts or rejects deck objects without generating a stakeholder report.
+- [ ] [Custom Skill] Implement reconciliation of objects changed or replaced after daily refresh and before weekly report generation.
+- [ ] [Custom Skill] Revalidate the selected deck set immediately before report generation.
 
 ### Phase 2 - Report generation core
 
 #### Source-to-claim extraction
 
-- [ ] Extract executive-summary facts, milestones and deliverables, completed work, planned work, risks, and blockers.
-- [ ] Preserve one source deck and slide citation for each extracted claim where available.
-- [ ] Distinguish explicitly reported facts from model-generated summaries.
-- [ ] Identify missing information and avoid inventing progress or commitments.
+- [ ] [Custom Skill] Extract executive-summary facts, milestones and deliverables, completed work, planned work, risks, and blockers.
+- [ ] [Custom Skill] Preserve one source deck and slide citation for each extracted claim where available.
+- [ ] [Custom Skill] Distinguish explicitly reported facts from model-generated summaries.
+- [ ] [Custom Skill] Identify missing information and avoid inventing progress or commitments.
 
 #### Bedrock report structure
 
-- [ ] Define and enforce a validated report-generation response structure.
-- [ ] Implement a Bedrock request that submits only approved extracted content and reporting-period context.
-- [ ] Implement a prompt that requires concise senior-leader language and prohibits unsupported claims.
-- [ ] Request Bedrock evidence and rationale for a suggested RAG status.
-- [ ] Validate Bedrock responses for required sections, RAG format, source references, malformed output, and unsupported claims.
-- [ ] Clearly mark model-generated summaries as summaries rather than independently verified facts.
-- [ ] Prevent model output from changing or approving RAG status.
-- [ ] Include missing-information notices where source fields or slides are unavailable.
-- [ ] Implement bounded prompt and result size and safe handling of unexpected model output.
+- [ ] [Custom Skill] Define and enforce a validated report-generation response structure.
+- [ ] [Custom Skill] Implement a Bedrock request that submits only approved extracted content and reporting-period context.
+- [ ] [Custom Skill] Implement a prompt that requires concise senior-leader language and prohibits unsupported claims.
+- [ ] [Custom Skill] Request Bedrock evidence and rationale for a suggested RAG status.
+- [ ] [Custom Skill] Validate Bedrock responses for required sections, RAG format, source references, malformed output, and unsupported claims.
+- [ ] [Custom Skill] Clearly mark model-generated summaries as summaries rather than independently verified facts.
+- [ ] [Custom Skill] Prevent model output from changing or approving RAG status.
+- [ ] [Custom Skill] Include missing-information notices where source fields or slides are unavailable.
+- [ ] [Custom Skill] Implement bounded prompt and result size and safe handling of unexpected model output.
 
 #### PDF rendering
 
-- [ ] Implement PDF rendering with project/team names and approved branding.
-- [ ] Include executive summary and a clearly suggested RAG status.
-- [ ] Include milestones and deliverables, work completed, planned work, and dedicated risks and blockers.
-- [ ] Include source deck and slide citations for extracted claims where available.
-- [ ] Mark RAG as suggested and requiring project-manager confirmation.
-- [ ] Include report metadata without sensitive source content.
-- [ ] Return a structured report-generation result for draft creation and monitoring.
+- [ ] [Custom Skill] Implement PDF rendering with project/team names and approved branding.
+- [ ] [Custom Skill] Include executive summary and a clearly suggested RAG status.
+- [ ] [Custom Skill] Include milestones and deliverables, work completed, planned work, and dedicated risks and blockers.
+- [ ] [Custom Skill] Include source deck and slide citations for extracted claims where available.
+- [ ] [Custom Skill] Mark RAG as suggested and requiring project-manager confirmation.
+- [ ] [Custom Skill] Include report metadata without sensitive source content.
+- [ ] [Custom Skill] Return a structured report-generation result for draft creation and monitoring.
 
 ### Phase 3 - Run control and recovery core
 
-- [ ] Design an idempotency key from reporting period and source-object versions.
-- [ ] Implement persisted or derived run state to prevent duplicate Outlook drafts for unchanged inputs.
-- [ ] Implement manual rerun support that reuses existing output or exits safely for an unchanged reporting period.
-- [ ] Implement bounded retries for transient AWS, Bedrock, PDF, and Microsoft Graph failures.
-- [ ] Implement retry classifications for transient, validation, authentication, configuration, and permanent errors.
-- [ ] Implement a dead-letter or equivalent recovery mechanism for failed report-generation runs.
-- [ ] Implement safe cleanup of temporary decks and generated PDFs.
-- [ ] Implement retention behavior for generated artifacts according to approved policy.
-- [ ] Record run outcome, reporting period, selected object identifiers/versions, and error category.
-- [ ] Ensure logs never contain deck text, prompts, extracted text, report contents, credentials, or attachment contents.
+- [ ] [Custom Skill] Design an idempotency key from reporting period and source-object versions.
+- [ ] [Custom Skill] Implement persisted or derived run state to prevent duplicate Outlook drafts for unchanged inputs.
+- [ ] [Custom Skill] Implement manual rerun support that reuses existing output or exits safely for an unchanged reporting period.
+- [ ] [Custom Skill] Implement bounded retries for transient AWS, Bedrock, PDF, and Microsoft Graph failures.
+- [ ] [Custom Skill] Implement retry classifications for transient, validation, authentication, configuration, and permanent errors.
+- [ ] [Custom Skill] Implement a dead-letter or equivalent recovery mechanism for failed report-generation runs.
+- [ ] [Custom Skill] Implement safe cleanup of temporary decks and generated PDFs.
+- [ ] [Custom Skill] Implement retention behavior for generated artifacts according to approved policy.
+- [ ] [Custom Skill] Record run outcome, reporting period, selected object identifiers/versions, and error category.
+- [ ] [Custom Skill] Ensure logs never contain deck text, prompts, extracted text, report contents, credentials, or attachment contents.
 
 ### Phase gate - local core approval
 
-- [ ] Demonstrate that reporting-period calculation matches Friday-through-Thursday requirements.
-- [ ] Demonstrate validation success for exactly four valid decks.
-- [ ] Demonstrate rejection of fewer than four decks and ambiguous candidates.
-- [ ] Demonstrate that citations and missing-information markers survive report generation.
-- [ ] Demonstrate that rerun behavior and idempotency keys are deterministic.
-- [ ] Demonstrate that source content and credentials are excluded from core logs.
+- [ ] [Custom Skill] Demonstrate that reporting-period calculation matches Friday-through-Thursday requirements.
+- [ ] [Custom Skill] Demonstrate validation success for exactly four valid decks.
+- [ ] [Custom Skill] Demonstrate rejection of fewer than four decks and ambiguous candidates.
+- [ ] [Custom Skill] Demonstrate that citations and missing-information markers survive report generation.
+- [ ] [Custom Skill] Demonstrate that rerun behavior and idempotency keys are deterministic.
+- [ ] [Custom Skill] Demonstrate that source content and credentials are excluded from core logs.
 
 ## 3. Integration
 
@@ -527,171 +527,171 @@ AWS and Microsoft 365 Integration starts only after the Phase 0B gate is approve
 
 #### Daily refresh integration
 
-- [ ] Implement the refresh Lambda entry point after the refresh core interface is approved.
-- [ ] Connect an EventBridge Scheduler rule to the daily refresh Lambda.
-- [ ] Configure the administrator-approved daily execution time.
-- [ ] Implement real S3 object discovery for newly added or changed objects.
-- [ ] Implement S3 read access limited to the configured bucket and prefix.
-- [ ] Validate discovered objects using the core validation implementation.
-- [ ] Keep refresh from generating or sending a stakeholder report.
-- [ ] Persist or expose refresh outcomes for monitoring and recovery.
-- [ ] Configure refresh Lambda timeout, memory, ephemeral storage, and retry behavior.
-- [ ] Publish refresh success/failure metrics.
-- [ ] Create an operational alert for refresh failures or invalid source data.
+- [ ] [Custom Skill] Implement the refresh Lambda entry point after the refresh core interface is approved.
+- [ ] [Custom Skill] Connect an EventBridge Scheduler rule to the daily refresh Lambda.
+- [ ] [Custom Skill] Configure the administrator-approved daily execution time.
+- [ ] [Custom Skill] Implement real S3 object discovery for newly added or changed objects.
+- [ ] [Custom Skill] Implement S3 read access limited to the configured bucket and prefix.
+- [ ] [Custom Skill] Validate discovered objects using the core validation implementation.
+- [ ] [Custom Skill] Keep refresh from generating or sending a stakeholder report.
+- [ ] [Custom Skill] Persist or expose refresh outcomes for monitoring and recovery.
+- [ ] [Custom Skill] Configure refresh Lambda timeout, memory, ephemeral storage, and retry behavior.
+- [ ] [Custom Skill] Publish refresh success/failure metrics.
+- [ ] [Custom Skill] Create an operational alert for refresh failures or invalid source data.
 
 #### Weekly report integration
 
-- [ ] Implement the report-generation Lambda entry point after core report contracts are implemented.
-- [ ] Connect an EventBridge Scheduler rule to Friday 4:00 PM Asia/Kolkata.
-- [ ] Configure explicit timezone handling in infrastructure rather than assuming host timezone.
-- [ ] Select and revalidate the previous Friday-through-Thursday reporting-period deck set.
-- [ ] Invoke Bedrock using only the approved model and region.
-- [ ] Render the final PDF in the Lambda or approved execution environment.
-- [ ] Configure weekly Lambda timeout, memory, ephemeral storage, and retry behavior.
-- [ ] Publish report success/failure and missing-input metrics.
+- [ ] [Custom Skill] Implement the report-generation Lambda entry point after core report contracts are implemented.
+- [ ] [Custom Skill] Connect an EventBridge Scheduler rule to Friday 4:00 PM Asia/Kolkata.
+- [ ] [Custom Skill] Configure explicit timezone handling in infrastructure rather than assuming host timezone.
+- [ ] [Custom Skill] Select and revalidate the previous Friday-through-Thursday reporting-period deck set.
+- [ ] [Custom Skill] Invoke Bedrock using only the approved model and region.
+- [ ] [Custom Skill] Render the final PDF in the Lambda or approved execution environment.
+- [ ] [Custom Skill] Configure weekly Lambda timeout, memory, ephemeral storage, and retry behavior.
+- [ ] [Custom Skill] Publish report success/failure and missing-input metrics.
 
 #### Microsoft 365 integration
 
-- [ ] Implement Microsoft Graph authentication using the approved Entra application.
-- [ ] Restrict Graph permissions and mailbox access to approved draft and alert operations.
-- [ ] Implement Outlook draft creation addressed to configured recipients.
-- [ ] Add a brief cover note to the email body.
-- [ ] Attach the generated PDF to the draft.
-- [ ] Verify that the integration never sends the stakeholder report.
-- [ ] Implement project-manager operational alerts for missing inputs and processing or draft failures.
-- [ ] Confirm whether alert delivery requires separate send-mail permission.
-- [ ] Implement Graph response validation and bounded retries.
-- [ ] Ensure Graph and authentication failures are logged only as sanitized error categories.
+- [ ] [Custom Skill] Implement Microsoft Graph authentication using the approved Entra application.
+- [ ] [Custom Skill] Restrict Graph permissions and mailbox access to approved draft and alert operations.
+- [ ] [Custom Skill] Implement Outlook draft creation addressed to configured recipients.
+- [ ] [Custom Skill] Add a brief cover note to the email body.
+- [ ] [Custom Skill] Attach the generated PDF to the draft.
+- [ ] [Custom Skill] Verify that the integration never sends the stakeholder report.
+- [ ] [Custom Skill] Implement project-manager operational alerts for missing inputs and processing or draft failures.
+- [ ] [Custom Skill] Confirm whether alert delivery requires separate send-mail permission.
+- [ ] [Custom Skill] Implement Graph response validation and bounded retries.
+- [ ] [Custom Skill] Ensure Graph and authentication failures are logged only as sanitized error categories.
 
 #### Operational integration
 
-- [ ] Configure CloudWatch logs with structured, non-sensitive fields.
-- [ ] Configure CloudWatch metrics for refresh, report generation, missing inputs, Bedrock, PDF, Graph, and missed schedules.
-- [ ] Configure alarms for missed schedules, failed runs, missing inputs, and draft-creation errors.
-- [ ] Implement the approved dead-letter or equivalent recovery mechanism.
-- [ ] Integrate alert delivery with the project-manager mailbox.
-- [ ] Implement an administrator configuration interface or controlled deployment mechanism for labels, recipients, S3 selection, and project names.
-- [ ] Add environment-specific startup configuration validation.
-- [ ] Verify credentials are sourced from Secrets Manager or an approved equivalent.
-- [ ] Configure encryption and log-retention settings according to approved policy.
+- [ ] [Custom Skill] Configure CloudWatch logs with structured, non-sensitive fields.
+- [ ] [Custom Skill] Configure CloudWatch metrics for refresh, report generation, missing inputs, Bedrock, PDF, Graph, and missed schedules.
+- [ ] [Custom Skill] Configure alarms for missed schedules, failed runs, missing inputs, and draft-creation errors.
+- [ ] [Custom Skill] Implement the approved dead-letter or equivalent recovery mechanism.
+- [ ] [Custom Skill] Integrate alert delivery with the project-manager mailbox.
+- [ ] [Custom Skill] Implement an administrator configuration interface or controlled deployment mechanism for labels, recipients, S3 selection, and project names.
+- [ ] [Custom Skill] Add environment-specific startup configuration validation.
+- [ ] [Custom Skill] Verify credentials are sourced from Secrets Manager or an approved equivalent.
+- [ ] [Custom Skill] Configure encryption and log-retention settings according to approved policy.
 
 ### Phase gate - AWS and Microsoft 365 integration approval
 
-- [ ] Verify the daily and Friday schedules fire in Asia/Kolkata without report generation during refresh.
-- [ ] Verify refresh and report Lambda IAM permissions follow least privilege.
-- [ ] Verify successful draft creation in a non-production mailbox.
-- [ ] Verify operational alerts reach the project manager without exposing source content.
-- [ ] Verify encryption, secrets, log retention, and temporary-artifact cleanup settings.
-- [ ] Verify changed-object refresh, weekly revalidation, and reconciliation behave deterministically.
+- [ ] [Custom Skill] Verify the daily and Friday schedules fire in Asia/Kolkata without report generation during refresh.
+- [ ] [Custom Skill] Verify refresh and report Lambda IAM permissions follow least privilege.
+- [ ] [Custom Skill] Verify successful draft creation in a non-production mailbox.
+- [ ] [Custom Skill] Verify operational alerts reach the project manager without exposing source content.
+- [ ] [Custom Skill] Verify encryption, secrets, log retention, and temporary-artifact cleanup settings.
+- [ ] [Custom Skill] Verify changed-object refresh, weekly revalidation, and reconciliation behave deterministically.
 
 ## 4. Testing
 
 ### Unit and component tests
 
-- [ ] Test reporting-period calculation across month, year, and timezone boundaries.
-- [ ] Test S3 object discovery adapters for added, changed, replaced, deleted, and duplicate objects.
-- [ ] Test manifest-based and date-based deck selection.
-- [ ] Test `.pptx` extraction for all required template fields.
-- [ ] Test source citations with available slide numbers and missing slide references.
-- [ ] Test required-field validation and missing-field classification.
-- [ ] Test rejection of fewer than four valid decks.
-- [ ] Test rejection of extra candidates and duplicate updates.
-- [ ] Test invalid file types and corrupted deck files.
-- [ ] Test deterministic and ambiguous file-selection behavior.
-- [ ] Test Bedrock response validation for complete, partial, malformed, unsupported, and excessive output.
-- [ ] Test RAG suggestions, evidence, rationale, and the project-manager confirmation boundary.
-- [ ] Test PDF output structure and omission of unsupported claims.
-- [ ] Test idempotency keys for reporting period plus source-object versions.
-- [ ] Test manual rerun behavior for unchanged and changed inputs.
-- [ ] Test retry classification, retry limits, and dead-letter behavior.
-- [ ] Test temporary-file cleanup and retention decisions.
-- [ ] Test configuration loading and redacted secret handling.
-- [ ] Test refresh reconciliation for changed or replaced decks.
+- [ ] [Custom Skill] Test reporting-period calculation across month, year, and timezone boundaries.
+- [ ] [Custom Skill] Test S3 object discovery adapters for added, changed, replaced, deleted, and duplicate objects.
+- [ ] [Custom Skill] Test manifest-based and date-based deck selection.
+- [ ] [Custom Skill] Test `.pptx` extraction for all required template fields.
+- [ ] [Custom Skill] Test source citations with available slide numbers and missing slide references.
+- [ ] [Custom Skill] Test required-field validation and missing-field classification.
+- [ ] [Custom Skill] Test rejection of fewer than four valid decks.
+- [ ] [Custom Skill] Test rejection of extra candidates and duplicate updates.
+- [ ] [Custom Skill] Test invalid file types and corrupted deck files.
+- [ ] [Custom Skill] Test deterministic and ambiguous file-selection behavior.
+- [ ] [Custom Skill] Test Bedrock response validation for complete, partial, malformed, unsupported, and excessive output.
+- [ ] [Custom Skill] Test RAG suggestions, evidence, rationale, and the project-manager confirmation boundary.
+- [ ] [Custom Skill] Test PDF output structure and omission of unsupported claims.
+- [ ] [Custom Skill] Test idempotency keys for reporting period plus source-object versions.
+- [ ] [Custom Skill] Test manual rerun behavior for unchanged and changed inputs.
+- [ ] [Custom Skill] Test retry classification, retry limits, and dead-letter behavior.
+- [ ] [Custom Skill] Test temporary-file cleanup and retention decisions.
+- [ ] [Custom Skill] Test configuration loading and redacted secret handling.
+- [ ] [Custom Skill] Test refresh reconciliation for changed or replaced decks.
 
 ### Integration tests
 
-- [ ] Test the daily refresh Lambda with representative S3 objects.
-- [ ] Test the weekly Lambda with exactly four valid decks.
-- [ ] Test the weekly Lambda with fewer than four valid decks.
-- [ ] Test selection ambiguity and ensure no draft is created.
-- [ ] Test the Lambda-to-Bedrock integration with the permitted model and region.
-- [ ] Test PDF generation in the Lambda runtime environment.
-- [ ] Test Graph draft creation in a non-production mailbox.
-- [ ] Test Graph operational alerts for missing inputs and processing failures.
-- [ ] Test Graph draft-creation failures and alert delivery.
-- [ ] Test transient AWS, Bedrock, PDF, and Graph retry behavior.
-- [ ] Test CloudWatch metrics and sanitized structured logs.
-- [ ] Test EventBridge daily and Friday schedules in the deployed environment.
-- [ ] Test Secrets Manager and IAM permissions.
-- [ ] Test duplicate reruns and verify that only one draft is created.
-- [ ] Test changed-deck behavior between refresh and report generation.
-- [ ] Test encryption, log retention, and artifact cleanup.
+- [ ] [Custom Skill] Test the daily refresh Lambda with representative S3 objects.
+- [ ] [Custom Skill] Test the weekly Lambda with exactly four valid decks.
+- [ ] [Custom Skill] Test the weekly Lambda with fewer than four valid decks.
+- [ ] [Custom Skill] Test selection ambiguity and ensure no draft is created.
+- [ ] [Custom Skill] Test the Lambda-to-Bedrock integration with the permitted model and region.
+- [ ] [Custom Skill] Test PDF generation in the Lambda runtime environment.
+- [ ] [Custom Skill] Test Graph draft creation in a non-production mailbox.
+- [ ] [Custom Skill] Test Graph operational alerts for missing inputs and processing failures.
+- [ ] [Custom Skill] Test Graph draft-creation failures and alert delivery.
+- [ ] [Custom Skill] Test transient AWS, Bedrock, PDF, and Graph retry behavior.
+- [ ] [Custom Skill] Test CloudWatch metrics and sanitized structured logs.
+- [ ] [Custom Skill] Test EventBridge daily and Friday schedules in the deployed environment.
+- [ ] [Custom Skill] Test Secrets Manager and IAM permissions.
+- [ ] [Custom Skill] Test duplicate reruns and verify that only one draft is created.
+- [ ] [Custom Skill] Test changed-deck behavior between refresh and report generation.
+- [ ] [Custom Skill] Test encryption, log retention, and artifact cleanup.
 
 ### Acceptance tests
 
-- [ ] Verify daily refresh detects and validates changed objects without creating a report.
-- [ ] Verify Friday execution processes the previous Friday-through-Thursday period.
-- [ ] Verify exactly four valid selected decks produce a PDF with all required sections and citations where available.
-- [ ] Verify RAG is explicitly a suggestion with evidence and remains subject to project-manager confirmation.
-- [ ] Verify a successful run creates an Outlook draft addressed to configured recipients with a cover note and PDF attachment.
-- [ ] Verify no stakeholder report is sent automatically.
-- [ ] Verify fewer than four valid decks create no draft and trigger a project-manager alert.
-- [ ] Verify ambiguous selection creates no draft and triggers a project-manager alert.
-- [ ] Verify processing failures create a project-manager alert and do not expose source content or credentials.
-- [ ] Verify draft-creation failures are logged and surfaced.
-- [ ] Verify rerunning unchanged inputs creates no duplicate draft.
-- [ ] Verify administrator configuration changes labels, recipients, S3 selection, project/team names, and deck labels without code edits.
-- [ ] Verify invalid or changed objects are reconciled without partial stakeholder reports.
-- [ ] Verify retention and cleanup behavior for temporary files, PDFs, logs, and stored artifacts.
-- [ ] Verify missed schedules, failed runs, missing inputs, and draft failures trigger configured monitoring.
-- [ ] Verify `.pptx` support meets the approved format boundary; verify `.ppt` behavior only if approved.
-- [ ] Measure the agreed success target for schedule reliability or report-processing quality.
-- [ ] Perform a production-readiness security and privacy review.
+- [ ] [Custom Skill] Verify daily refresh detects and validates changed objects without creating a report.
+- [ ] [Custom Skill] Verify Friday execution processes the previous Friday-through-Thursday period.
+- [ ] [Custom Skill] Verify exactly four valid selected decks produce a PDF with all required sections and citations where available.
+- [ ] [Custom Skill] Verify RAG is explicitly a suggestion with evidence and remains subject to project-manager confirmation.
+- [ ] [Custom Skill] Verify a successful run creates an Outlook draft addressed to configured recipients with a cover note and PDF attachment.
+- [ ] [Custom Skill] Verify no stakeholder report is sent automatically.
+- [ ] [Custom Skill] Verify fewer than four valid decks create no draft and trigger a project-manager alert.
+- [ ] [Custom Skill] Verify ambiguous selection creates no draft and triggers a project-manager alert.
+- [ ] [Custom Skill] Verify processing failures create a project-manager alert and do not expose source content or credentials.
+- [ ] [Custom Skill] Verify draft-creation failures are logged and surfaced.
+- [ ] [Custom Skill] Verify rerunning unchanged inputs creates no duplicate draft.
+- [ ] [Custom Skill] Verify administrator configuration changes labels, recipients, S3 selection, project/team names, and deck labels without code edits.
+- [ ] [Custom Skill] Verify invalid or changed objects are reconciled without partial stakeholder reports.
+- [ ] [Custom Skill] Verify retention and cleanup behavior for temporary files, PDFs, logs, and stored artifacts.
+- [ ] [Custom Skill] Verify missed schedules, failed runs, missing inputs, and draft failures trigger configured monitoring.
+- [ ] [Custom Skill] Verify `.pptx` support meets the approved format boundary; verify `.ppt` behavior only if approved.
+- [ ] [Custom Skill] Measure the agreed success target for schedule reliability or report-processing quality.
+- [ ] [Custom Skill] Perform a production-readiness security and privacy review.
 
 ### Phase gate - test acceptance
 
-- [ ] Confirm all acceptance criteria pass in the test environment.
-- [ ] Confirm known open risks and deferred cases have explicit owners and disposition.
-- [ ] Confirm evidence for schedule, validation, draft, alert, idempotency, recovery, and security behavior is recorded.
-- [ ] Confirm the administrator-approved configuration and test mailbox values are documented without secrets.
+- [ ] [Custom Skill] Confirm all acceptance criteria pass in the test environment.
+- [ ] [Custom Skill] Confirm known open risks and deferred cases have explicit owners and disposition.
+- [ ] [Custom Skill] Confirm evidence for schedule, validation, draft, alert, idempotency, recovery, and security behavior is recorded.
+- [ ] [Custom Skill] Confirm the administrator-approved configuration and test mailbox values are documented without secrets.
 
 ## 5. Documentation
 
 ### Administrator documentation
 
-- [ ] Document AWS account, region, S3, prefix, and file-selection configuration.
-- [ ] Document the reporting-period and deck-naming rules.
-- [ ] Document required deck template fields and supported file formats.
-- [ ] Document workstream labels and project/team name configuration.
-- [ ] Document stakeholder recipient and project-manager mailbox configuration.
-- [ ] Document Microsoft Entra application, Graph permissions, and mailbox restrictions.
-- [ ] Document Bedrock model, region, RAG rules, and prompt/result constraints.
-- [ ] Document PDF branding and output customization.
-- [ ] Document alert recipient, retries, notification, escalation, and recovery behavior.
-- [ ] Document secret storage and credential rotation.
-- [ ] Document data classification, retention, cleanup, and artifact-handling requirements.
+- [ ] [Custom Skill] Document AWS account, region, S3, prefix, and file-selection configuration.
+- [ ] [Custom Skill] Document the reporting-period and deck-naming rules.
+- [ ] [Custom Skill] Document required deck template fields and supported file formats.
+- [ ] [Custom Skill] Document workstream labels and project/team name configuration.
+- [ ] [Custom Skill] Document stakeholder recipient and project-manager mailbox configuration.
+- [ ] [Custom Skill] Document Microsoft Entra application, Graph permissions, and mailbox restrictions.
+- [ ] [Custom Skill] Document Bedrock model, region, RAG rules, and prompt/result constraints.
+- [ ] [Custom Skill] Document PDF branding and output customization.
+- [ ] [Custom Skill] Document alert recipient, retries, notification, escalation, and recovery behavior.
+- [ ] [Custom Skill] Document secret storage and credential rotation.
+- [ ] [Custom Skill] Document data classification, retention, cleanup, and artifact-handling requirements.
 
 ### Operations documentation
 
-- [ ] Document daily refresh operation and the confirmed execution time.
-- [ ] Document Friday report-generation schedule and reporting window.
-- [ ] Document manual rerun procedure and idempotency behavior.
-- [ ] Document monitoring dashboards and alert meanings.
-- [ ] Document incident recovery, retry, and dead-letter procedures.
-- [ ] Document temporary-file cleanup and retention policy.
-- [ ] Document log review constraints and prohibited sensitive fields.
-- [ ] Document IAM and least-privilege review procedures.
-- [ ] Document changed/replaced deck reconciliation and recovery.
+- [ ] [Custom Skill] Document daily refresh operation and the confirmed execution time.
+- [ ] [Custom Skill] Document Friday report-generation schedule and reporting window.
+- [ ] [Custom Skill] Document manual rerun procedure and idempotency behavior.
+- [ ] [Custom Skill] Document monitoring dashboards and alert meanings.
+- [ ] [Custom Skill] Document incident recovery, retry, and dead-letter procedures.
+- [ ] [Custom Skill] Document temporary-file cleanup and retention policy.
+- [ ] [Custom Skill] Document log review constraints and prohibited sensitive fields.
+- [ ] [Custom Skill] Document IAM and least-privilege review procedures.
+- [ ] [Custom Skill] Document changed/replaced deck reconciliation and recovery.
 
 ### Delivery and maintenance documentation
 
-- [ ] Document deployment steps and environment promotion.
-- [ ] Document infrastructure rollback and recovery steps.
-- [ ] Document test data setup and cleanup.
-- [ ] Document known limitations, including legacy `.ppt` support if deferred.
-- [ ] Document RAG review as project-manager confirmation rather than automated approval.
-- [ ] Document out-of-scope integrations and future requirement boundaries.
-- [ ] Create an implementation checklist for production readiness.
+- [ ] [Custom Skill] Document deployment steps and environment promotion.
+- [ ] [Custom Skill] Document infrastructure rollback and recovery steps.
+- [ ] [Custom Skill] Document test data setup and cleanup.
+- [ ] [Custom Skill] Document known limitations, including legacy `.ppt` support if deferred.
+- [ ] [Custom Skill] Document RAG review as project-manager confirmation rather than automated approval.
+- [ ] [Custom Skill] Document out-of-scope integrations and future requirement boundaries.
+- [ ] [Custom Skill] Create an implementation checklist for production readiness.
 
 ## Out of Scope
 
