@@ -216,7 +216,7 @@ Core Features may start only after the P0A-18 gate passes. AWS and Microsoft 365
   - Negative fixtures cover fewer than four decks, missing fields, invalid file type, wrong period, duplicate workstreams/decks, extra candidates, corrupt files, and ambiguity.
   - All fixtures contain synthetic data and no real confidential project content.
 
-#### P0A-12 - Implement a local manifest/snapshot reconciliation adapter [Custom Skill]
+#### P0A-12 - Implement a local manifest/snapshot reconciliation adapter [Custom Skill] [Approach 3]
 
 - **Status:** PASSED - Added, Deleted, Replaced, Changed, Unchanged, Ambiguous, and initialization classifications are implemented and tested.
 
@@ -239,7 +239,7 @@ Core Features may start only after the P0A-18 gate passes. AWS and Microsoft 365
   - Positive and negative reconciliation fixtures cover added, deleted, unchanged, changed, replaced, ambiguous, and missing-snapshot cases.
   - Sanitized reconciliation results contain no deck text or credentials.
 
-#### P0A-13 - Define the local S3-like object discovery adapter [Custom Skill]
+#### P0A-13 - Define the local S3-like object discovery adapter [Custom Skill] [Approach 3]
 
 - **Status:** PASSED - Implemented a filesystem-backed local object store with metadata/content separation, manifest/date-prefix selection, reconciliation support, and no network dependencies.
 
@@ -298,7 +298,7 @@ Core Features may start only after the P0A-18 gate passes. AWS and Microsoft 365
   - Responses use P0A-10 sanitized-error and outcome structures.
   - Positive scenarios create local draft/alert records; negative scenarios reject invalid or sensitive data and never attempt delivery.
 
-#### P0A-16 - Define the local run-state and idempotency adapter [Custom Skill]
+#### P0A-16 - Define the local run-state and idempotency adapter [Custom Skill] [Approach 3]
 
 - **Status:** PASSED - Implemented deterministic sorted idempotency-key generation from reporting period, source keys, immutable versions, and content hashes.
 
@@ -434,88 +434,88 @@ Core Features may start after Phase 0A approval. Core work must use local implem
 
 - [ ] [Custom Skill] Implement a reporting-period value object or function that calculates the previous Friday through Thursday window. [#1](https://github.com/abhishekaechen/jira-confluence-automation/issues/1)
 - [ ] [Custom Skill] Implement configuration loading for S3 location, prefix, file-selection convention, workstream labels, project/team names, recipients, and report settings. [#2](https://github.com/abhishekaechen/jira-confluence-automation/issues/2)
-- [ ] [Custom Skill] Define and implement an object-selection abstraction that the local core can test independently of AWS. [#3](https://github.com/abhishekaechen/jira-confluence-automation/issues/3)
-- [ ] [Custom Skill] Implement object metadata capture for object key, version, ETag or equivalent identifier, and modification time. [#4](https://github.com/abhishekaechen/jira-confluence-automation/issues/4)
-- [ ] [Custom Skill] Implement manifest support or configured date-based prefix selection as the canonical file-selection approach. [#5](https://github.com/abhishekaechen/jira-confluence-automation/issues/5)
-- [ ] [Custom Skill] Implement deterministic selection for exactly four valid weekly decks. [#6](https://github.com/abhishekaechen/jira-confluence-automation/issues/6)
+- [ ] [Custom Skill] Define and implement an object-selection abstraction that the local core can test independently of AWS. [Approach 3] [#3](https://github.com/abhishekaechen/jira-confluence-automation/issues/3)
+- [ ] [Custom Skill] Implement object metadata capture for object key, version, ETag or equivalent identifier, and modification time. [Approach 3] [#4](https://github.com/abhishekaechen/jira-confluence-automation/issues/4)
+- [ ] [Custom Skill] Implement manifest support or configured date-based prefix selection as the canonical file-selection approach. [Approach 3] [#5](https://github.com/abhishekaechen/jira-confluence-automation/issues/5)
+- [ ] [Custom Skill] Implement deterministic selection for exactly four valid weekly decks. [Approach 3] [#6](https://github.com/abhishekaechen/jira-confluence-automation/issues/6)
 
 #### Deck extraction and validation
 
-- [ ] [Custom Skill] Implement `.pptx` deck text and field extraction. [#7](https://github.com/abhishekaechen/jira-confluence-automation/issues/7)
-- [ ] [Custom Skill] Implement legacy `.ppt` handling only if approved and only with a documented conversion or parser decision. [#8](https://github.com/abhishekaechen/jira-confluence-automation/issues/8)
-- [ ] [Custom Skill] Validate reporting-period membership for selected deck objects. [#9](https://github.com/abhishekaechen/jira-confluence-automation/issues/9)
-- [ ] [Custom Skill] Validate the expected deck count, file type, and required template fields: [#10](https://github.com/abhishekaechen/jira-confluence-automation/issues/10)
+- [ ] [Custom Skill] Implement `.pptx` deck text and field extraction. [Approach 3] [#7](https://github.com/abhishekaechen/jira-confluence-automation/issues/7)
+- [ ] [Custom Skill] Implement legacy `.ppt` handling only if approved and only with a documented conversion or parser decision. [Approach 3] [#8](https://github.com/abhishekaechen/jira-confluence-automation/issues/8)
+- [ ] [Custom Skill] Validate reporting-period membership for selected deck objects. [Approach 3] [#9](https://github.com/abhishekaechen/jira-confluence-automation/issues/9)
+- [ ] [Custom Skill] Validate the expected deck count, file type, and required template fields: [Approach 3] [#10](https://github.com/abhishekaechen/jira-confluence-automation/issues/10)
   - Status
   - Achievements
   - Milestones
   - Risks
   - Plans
   - Owner
-- [ ] [Custom Skill] Preserve slide numbers and source references for each extracted claim. [#11](https://github.com/abhishekaechen/jira-confluence-automation/issues/11)
-- [ ] [Custom Skill] Detect missing fields and classify them as missing information rather than inferred progress. [#12](https://github.com/abhishekaechen/jira-confluence-automation/issues/12)
-- [ ] [Custom Skill] Detect duplicate updates and ambiguous or extra candidate files. [#13](https://github.com/abhishekaechen/jira-confluence-automation/issues/13)
-- [ ] [Custom Skill] Stop validation safely when a deck is invalid or ambiguous. [#14](https://github.com/abhishekaechen/jira-confluence-automation/issues/14)
+- [ ] [Custom Skill] Preserve slide numbers and source references for each extracted claim. [Approach 3] [#11](https://github.com/abhishekaechen/jira-confluence-automation/issues/11)
+- [ ] [Custom Skill] Detect missing fields and classify them as missing information rather than inferred progress. [Approach 3] [#12](https://github.com/abhishekaechen/jira-confluence-automation/issues/12)
+- [ ] [Custom Skill] Detect duplicate updates and ambiguous or extra candidate files. [Approach 3] [#13](https://github.com/abhishekaechen/jira-confluence-automation/issues/13)
+- [ ] [Custom Skill] Stop validation safely when a deck is invalid or ambiguous. [Approach 3] [#14](https://github.com/abhishekaechen/jira-confluence-automation/issues/14)
 - [ ] [Custom Skill] Produce structured, non-sensitive validation results for operational logging. [#15](https://github.com/abhishekaechen/jira-confluence-automation/issues/15)
 - [ ] [Custom Skill] Implement a canonical claim/citation model shared by extraction, Bedrock validation, PDF rendering, and tests. [#16](https://github.com/abhishekaechen/jira-confluence-automation/issues/16)
-- [ ] [Custom Skill] Define and implement refresh behavior for changed or replaced objects. [#17](https://github.com/abhishekaechen/jira-confluence-automation/issues/17)
+- [ ] [Custom Skill] Define and implement refresh behavior for changed or replaced objects. [Approach 3] [#17](https://github.com/abhishekaechen/jira-confluence-automation/issues/17)
 
 #### Refresh core interface
 
-- [ ] [Custom Skill] **Core interface:** Implement newly added or changed object discovery behind an abstraction, initially backed by local fixtures or a test adapter. [#18](https://github.com/abhishekaechen/jira-confluence-automation/issues/18)
-- [ ] [Custom Skill] Implement refresh validation that accepts or rejects deck objects without generating a stakeholder report. [#19](https://github.com/abhishekaechen/jira-confluence-automation/issues/19)
-- [ ] [Custom Skill] Implement reconciliation of objects changed or replaced after daily refresh and before weekly report generation. [#20](https://github.com/abhishekaechen/jira-confluence-automation/issues/20)
-- [ ] [Custom Skill] Revalidate the selected deck set immediately before report generation. [#21](https://github.com/abhishekaechen/jira-confluence-automation/issues/21)
+- [ ] [Custom Skill] **Core interface:** Implement newly added or changed object discovery behind an abstraction, initially backed by local fixtures or a test adapter. [Approach 3] [#18](https://github.com/abhishekaechen/jira-confluence-automation/issues/18)
+- [ ] [Custom Skill] Implement refresh validation that accepts or rejects deck objects without generating a stakeholder report. [Approach 3] [#19](https://github.com/abhishekaechen/jira-confluence-automation/issues/19)
+- [ ] [Custom Skill] Implement reconciliation of objects changed or replaced after daily refresh and before weekly report generation. [Approach 3] [#20](https://github.com/abhishekaechen/jira-confluence-automation/issues/20)
+- [ ] [Custom Skill] Revalidate the selected deck set immediately before report generation. [Approach 3] [#21](https://github.com/abhishekaechen/jira-confluence-automation/issues/21)
 
 ### Phase 2 - Report generation core
 
 #### Source-to-claim extraction
 
-- [ ] [Custom Skill] Extract executive-summary facts, milestones and deliverables, completed work, planned work, risks, and blockers.
-- [ ] [Custom Skill] Preserve one source deck and slide citation for each extracted claim where available.
-- [ ] [Custom Skill] Distinguish explicitly reported facts from model-generated summaries.
-- [ ] [Custom Skill] Identify missing information and avoid inventing progress or commitments.
+- [ ] [Custom Skill] Extract executive-summary facts, milestones and deliverables, completed work, planned work, risks, and blockers. [Approach 3]
+- [ ] [Custom Skill] Preserve one source deck and slide citation for each extracted claim where available. [Approach 3]
+- [ ] [Custom Skill] Distinguish explicitly reported facts from model-generated summaries. [Approach 3]
+- [ ] [Custom Skill] Identify missing information and avoid inventing progress or commitments. [Approach 3]
 
 #### Bedrock report structure
 
 - [ ] [Custom Skill] Define and enforce a validated report-generation response structure.
-- [ ] [Custom Skill] Implement a Bedrock request that submits only approved extracted content and reporting-period context.
+- [ ] [Custom Skill] Implement a Bedrock request that submits only approved extracted content and reporting-period context. [Approach 3]
 - [ ] [Custom Skill] Implement a prompt that requires concise senior-leader language and prohibits unsupported claims.
-- [ ] [Custom Skill] Request Bedrock evidence and rationale for a suggested RAG status.
+- [ ] [Custom Skill] Request Bedrock evidence and rationale for a suggested RAG status. [Approach 3]
 - [ ] [Custom Skill] Validate Bedrock responses for required sections, RAG format, source references, malformed output, and unsupported claims.
-- [ ] [Custom Skill] Clearly mark model-generated summaries as summaries rather than independently verified facts.
+- [ ] [Custom Skill] Clearly mark model-generated summaries as summaries rather than independently verified facts. [Approach 3]
 - [ ] [Custom Skill] Prevent model output from changing or approving RAG status.
-- [ ] [Custom Skill] Include missing-information notices where source fields or slides are unavailable.
+- [ ] [Custom Skill] Include missing-information notices where source fields or slides are unavailable. [Approach 3]
 - [ ] [Custom Skill] Implement bounded prompt and result size and safe handling of unexpected model output.
 
 #### PDF rendering
 
-- [ ] [Custom Skill] Implement PDF rendering with project/team names and approved branding.
-- [ ] [Custom Skill] Include executive summary and a clearly suggested RAG status.
-- [ ] [Custom Skill] Include milestones and deliverables, work completed, planned work, and dedicated risks and blockers.
-- [ ] [Custom Skill] Include source deck and slide citations for extracted claims where available.
+- [ ] [Custom Skill] Implement PDF rendering with project/team names and approved branding. [Approach 3]
+- [ ] [Custom Skill] Include executive summary and a clearly suggested RAG status. [Approach 3]
+- [ ] [Custom Skill] Include milestones and deliverables, work completed, planned work, and dedicated risks and blockers. [Approach 3]
+- [ ] [Custom Skill] Include source deck and slide citations for extracted claims where available. [Approach 3]
 - [ ] [Custom Skill] Mark RAG as suggested and requiring project-manager confirmation.
 - [ ] [Custom Skill] Include report metadata without sensitive source content.
 - [ ] [Custom Skill] Return a structured report-generation result for draft creation and monitoring.
 
 ### Phase 3 - Run control and recovery core
 
-- [ ] [Custom Skill] Design an idempotency key from reporting period and source-object versions.
+- [ ] [Custom Skill] Design an idempotency key from reporting period and source-object versions. [Approach 3]
 - [ ] [Custom Skill] Implement persisted or derived run state to prevent duplicate Outlook drafts for unchanged inputs.
 - [ ] [Custom Skill] Implement manual rerun support that reuses existing output or exits safely for an unchanged reporting period.
 - [ ] [Custom Skill] Implement bounded retries for transient AWS, Bedrock, PDF, and Microsoft Graph failures.
 - [ ] [Custom Skill] Implement retry classifications for transient, validation, authentication, configuration, and permanent errors.
 - [ ] [Custom Skill] Implement a dead-letter or equivalent recovery mechanism for failed report-generation runs.
-- [ ] [Custom Skill] Implement safe cleanup of temporary decks and generated PDFs.
-- [ ] [Custom Skill] Implement retention behavior for generated artifacts according to approved policy.
-- [ ] [Custom Skill] Record run outcome, reporting period, selected object identifiers/versions, and error category.
+- [ ] [Custom Skill] Implement safe cleanup of temporary decks and generated PDFs. [Approach 3]
+- [ ] [Custom Skill] Implement retention behavior for generated artifacts according to approved policy. [Approach 3]
+- [ ] [Custom Skill] Record run outcome, reporting period, selected object identifiers/versions, and error category. [Approach 3]
 - [ ] [Custom Skill] Ensure logs never contain deck text, prompts, extracted text, report contents, credentials, or attachment contents.
 
 ### Phase gate - local core approval
 
 - [ ] [Custom Skill] Demonstrate that reporting-period calculation matches Friday-through-Thursday requirements.
-- [ ] [Custom Skill] Demonstrate validation success for exactly four valid decks.
-- [ ] [Custom Skill] Demonstrate rejection of fewer than four decks and ambiguous candidates.
-- [ ] [Custom Skill] Demonstrate that citations and missing-information markers survive report generation.
+- [ ] [Custom Skill] Demonstrate validation success for exactly four valid decks. [Approach 3]
+- [ ] [Custom Skill] Demonstrate rejection of fewer than four decks and ambiguous candidates. [Approach 3]
+- [ ] [Custom Skill] Demonstrate that citations and missing-information markers survive report generation. [Approach 3]
 - [ ] [Custom Skill] Demonstrate that rerun behavior and idempotency keys are deterministic.
 - [ ] [Custom Skill] Demonstrate that source content and credentials are excluded from core logs.
 
@@ -527,26 +527,26 @@ AWS and Microsoft 365 Integration starts only after the Phase 0B gate is approve
 
 #### Daily refresh integration
 
-- [ ] [Custom Skill] Implement the refresh Lambda entry point after the refresh core interface is approved.
+- [ ] [Custom Skill] Implement the refresh Lambda entry point after the refresh core interface is approved. [Approach 3]
 - [ ] [Custom Skill] Connect an EventBridge Scheduler rule to the daily refresh Lambda.
 - [ ] [Custom Skill] Configure the administrator-approved daily execution time.
-- [ ] [Custom Skill] Implement real S3 object discovery for newly added or changed objects.
+- [ ] [Custom Skill] Implement real S3 object discovery for newly added or changed objects. [Approach 3]
 - [ ] [Custom Skill] Implement S3 read access limited to the configured bucket and prefix.
-- [ ] [Custom Skill] Validate discovered objects using the core validation implementation.
+- [ ] [Custom Skill] Validate discovered objects using the core validation implementation. [Approach 3]
 - [ ] [Custom Skill] Keep refresh from generating or sending a stakeholder report.
-- [ ] [Custom Skill] Persist or expose refresh outcomes for monitoring and recovery.
+- [ ] [Custom Skill] Persist or expose refresh outcomes for monitoring and recovery. [Approach 3]
 - [ ] [Custom Skill] Configure refresh Lambda timeout, memory, ephemeral storage, and retry behavior.
 - [ ] [Custom Skill] Publish refresh success/failure metrics.
 - [ ] [Custom Skill] Create an operational alert for refresh failures or invalid source data.
 
 #### Weekly report integration
 
-- [ ] [Custom Skill] Implement the report-generation Lambda entry point after core report contracts are implemented.
+- [ ] [Custom Skill] Implement the report-generation Lambda entry point after core report contracts are implemented. [Approach 3]
 - [ ] [Custom Skill] Connect an EventBridge Scheduler rule to Friday 4:00 PM Asia/Kolkata.
 - [ ] [Custom Skill] Configure explicit timezone handling in infrastructure rather than assuming host timezone.
-- [ ] [Custom Skill] Select and revalidate the previous Friday-through-Thursday reporting-period deck set.
-- [ ] [Custom Skill] Invoke Bedrock using only the approved model and region.
-- [ ] [Custom Skill] Render the final PDF in the Lambda or approved execution environment.
+- [ ] [Custom Skill] Select and revalidate the previous Friday-through-Thursday reporting-period deck set. [Approach 3]
+- [ ] [Custom Skill] Invoke Bedrock using only the approved model and region. [Approach 3]
+- [ ] [Custom Skill] Render the final PDF in the Lambda or approved execution environment. [Approach 3]
 - [ ] [Custom Skill] Configure weekly Lambda timeout, memory, ephemeral storage, and retry behavior.
 - [ ] [Custom Skill] Publish report success/failure and missing-input metrics.
 
@@ -582,40 +582,40 @@ AWS and Microsoft 365 Integration starts only after the Phase 0B gate is approve
 - [ ] [Custom Skill] Verify successful draft creation in a non-production mailbox.
 - [ ] [Custom Skill] Verify operational alerts reach the project manager without exposing source content.
 - [ ] [Custom Skill] Verify encryption, secrets, log retention, and temporary-artifact cleanup settings.
-- [ ] [Custom Skill] Verify changed-object refresh, weekly revalidation, and reconciliation behave deterministically.
+- [ ] [Custom Skill] Verify changed-object refresh, weekly revalidation, and reconciliation behave deterministically. [Approach 3]
 
 ## 4. Testing
 
 ### Unit and component tests
 
 - [ ] [Custom Skill] Test reporting-period calculation across month, year, and timezone boundaries.
-- [ ] [Custom Skill] Test S3 object discovery adapters for added, changed, replaced, deleted, and duplicate objects.
-- [ ] [Custom Skill] Test manifest-based and date-based deck selection.
-- [ ] [Custom Skill] Test `.pptx` extraction for all required template fields.
-- [ ] [Custom Skill] Test source citations with available slide numbers and missing slide references.
-- [ ] [Custom Skill] Test required-field validation and missing-field classification.
-- [ ] [Custom Skill] Test rejection of fewer than four valid decks.
-- [ ] [Custom Skill] Test rejection of extra candidates and duplicate updates.
-- [ ] [Custom Skill] Test invalid file types and corrupted deck files.
-- [ ] [Custom Skill] Test deterministic and ambiguous file-selection behavior.
+- [ ] [Custom Skill] Test S3 object discovery adapters for added, changed, replaced, deleted, and duplicate objects. [Approach 3]
+- [ ] [Custom Skill] Test manifest-based and date-based deck selection. [Approach 3]
+- [ ] [Custom Skill] Test `.pptx` extraction for all required template fields. [Approach 3]
+- [ ] [Custom Skill] Test source citations with available slide numbers and missing slide references. [Approach 3]
+- [ ] [Custom Skill] Test required-field validation and missing-field classification. [Approach 3]
+- [ ] [Custom Skill] Test rejection of fewer than four valid decks. [Approach 3]
+- [ ] [Custom Skill] Test rejection of extra candidates and duplicate updates. [Approach 3]
+- [ ] [Custom Skill] Test invalid file types and corrupted deck files. [Approach 3]
+- [ ] [Custom Skill] Test deterministic and ambiguous file-selection behavior. [Approach 3]
 - [ ] [Custom Skill] Test Bedrock response validation for complete, partial, malformed, unsupported, and excessive output.
 - [ ] [Custom Skill] Test RAG suggestions, evidence, rationale, and the project-manager confirmation boundary.
-- [ ] [Custom Skill] Test PDF output structure and omission of unsupported claims.
-- [ ] [Custom Skill] Test idempotency keys for reporting period plus source-object versions.
+- [ ] [Custom Skill] Test PDF output structure and omission of unsupported claims. [Approach 3]
+- [ ] [Custom Skill] Test idempotency keys for reporting period plus source-object versions. [Approach 3]
 - [ ] [Custom Skill] Test manual rerun behavior for unchanged and changed inputs.
 - [ ] [Custom Skill] Test retry classification, retry limits, and dead-letter behavior.
-- [ ] [Custom Skill] Test temporary-file cleanup and retention decisions.
+- [ ] [Custom Skill] Test temporary-file cleanup and retention decisions. [Approach 3]
 - [ ] [Custom Skill] Test configuration loading and redacted secret handling.
-- [ ] [Custom Skill] Test refresh reconciliation for changed or replaced decks.
+- [ ] [Custom Skill] Test refresh reconciliation for changed or replaced decks. [Approach 3]
 
 ### Integration tests
 
-- [ ] [Custom Skill] Test the daily refresh Lambda with representative S3 objects.
-- [ ] [Custom Skill] Test the weekly Lambda with exactly four valid decks.
-- [ ] [Custom Skill] Test the weekly Lambda with fewer than four valid decks.
-- [ ] [Custom Skill] Test selection ambiguity and ensure no draft is created.
-- [ ] [Custom Skill] Test the Lambda-to-Bedrock integration with the permitted model and region.
-- [ ] [Custom Skill] Test PDF generation in the Lambda runtime environment.
+- [ ] [Custom Skill] Test the daily refresh Lambda with representative S3 objects. [Approach 3]
+- [ ] [Custom Skill] Test the weekly Lambda with exactly four valid decks. [Approach 3]
+- [ ] [Custom Skill] Test the weekly Lambda with fewer than four valid decks. [Approach 3]
+- [ ] [Custom Skill] Test selection ambiguity and ensure no draft is created. [Approach 3]
+- [ ] [Custom Skill] Test the Lambda-to-Bedrock integration with the permitted model and region. [Approach 3]
+- [ ] [Custom Skill] Test PDF generation in the Lambda runtime environment. [Approach 3]
 - [ ] [Custom Skill] Test Graph draft creation in a non-production mailbox.
 - [ ] [Custom Skill] Test Graph operational alerts for missing inputs and processing failures.
 - [ ] [Custom Skill] Test Graph draft-creation failures and alert delivery.
@@ -624,36 +624,36 @@ AWS and Microsoft 365 Integration starts only after the Phase 0B gate is approve
 - [ ] [Custom Skill] Test EventBridge daily and Friday schedules in the deployed environment.
 - [ ] [Custom Skill] Test Secrets Manager and IAM permissions.
 - [ ] [Custom Skill] Test duplicate reruns and verify that only one draft is created.
-- [ ] [Custom Skill] Test changed-deck behavior between refresh and report generation.
-- [ ] [Custom Skill] Test encryption, log retention, and artifact cleanup.
+- [ ] [Custom Skill] Test changed-deck behavior between refresh and report generation. [Approach 3]
+- [ ] [Custom Skill] Test encryption, log retention, and artifact cleanup. [Approach 3]
 
 ### Acceptance tests
 
-- [ ] [Custom Skill] Verify daily refresh detects and validates changed objects without creating a report.
+- [ ] [Custom Skill] Verify daily refresh detects and validates changed objects without creating a report. [Approach 3]
 - [ ] [Custom Skill] Verify Friday execution processes the previous Friday-through-Thursday period.
-- [ ] [Custom Skill] Verify exactly four valid selected decks produce a PDF with all required sections and citations where available.
-- [ ] [Custom Skill] Verify RAG is explicitly a suggestion with evidence and remains subject to project-manager confirmation.
+- [ ] [Custom Skill] Verify exactly four valid selected decks produce a PDF with all required sections and citations where available. [Approach 3]
+- [ ] [Custom Skill] Verify RAG is explicitly a suggestion with evidence and remains subject to project-manager confirmation. [Approach 3]
 - [ ] [Custom Skill] Verify a successful run creates an Outlook draft addressed to configured recipients with a cover note and PDF attachment.
 - [ ] [Custom Skill] Verify no stakeholder report is sent automatically.
-- [ ] [Custom Skill] Verify fewer than four valid decks create no draft and trigger a project-manager alert.
-- [ ] [Custom Skill] Verify ambiguous selection creates no draft and triggers a project-manager alert.
+- [ ] [Custom Skill] Verify fewer than four valid decks create no draft and trigger a project-manager alert. [Approach 3]
+- [ ] [Custom Skill] Verify ambiguous selection creates no draft and triggers a project-manager alert. [Approach 3]
 - [ ] [Custom Skill] Verify processing failures create a project-manager alert and do not expose source content or credentials.
 - [ ] [Custom Skill] Verify draft-creation failures are logged and surfaced.
 - [ ] [Custom Skill] Verify rerunning unchanged inputs creates no duplicate draft.
 - [ ] [Custom Skill] Verify administrator configuration changes labels, recipients, S3 selection, project/team names, and deck labels without code edits.
-- [ ] [Custom Skill] Verify invalid or changed objects are reconciled without partial stakeholder reports.
-- [ ] [Custom Skill] Verify retention and cleanup behavior for temporary files, PDFs, logs, and stored artifacts.
+- [ ] [Custom Skill] Verify invalid or changed objects are reconciled without partial stakeholder reports. [Approach 3]
+- [ ] [Custom Skill] Verify retention and cleanup behavior for temporary files, PDFs, logs, and stored artifacts. [Approach 3]
 - [ ] [Custom Skill] Verify missed schedules, failed runs, missing inputs, and draft failures trigger configured monitoring.
-- [ ] [Custom Skill] Verify `.pptx` support meets the approved format boundary; verify `.ppt` behavior only if approved.
-- [ ] [Custom Skill] Measure the agreed success target for schedule reliability or report-processing quality.
-- [ ] [Custom Skill] Perform a production-readiness security and privacy review.
+- [ ] [Custom Skill] Verify `.pptx` support meets the approved format boundary; verify `.ppt` behavior only if approved. [Approach 1]
+- [ ] [Custom Skill] Measure the agreed success target for schedule reliability or report-processing quality. [Approach 3]
+- [ ] [Custom Skill] Perform a production-readiness security and privacy review. [Approach 2]
 
 ### Phase gate - test acceptance
 
 - [ ] [Custom Skill] Confirm all acceptance criteria pass in the test environment.
-- [ ] [Custom Skill] Confirm known open risks and deferred cases have explicit owners and disposition.
-- [ ] [Custom Skill] Confirm evidence for schedule, validation, draft, alert, idempotency, recovery, and security behavior is recorded.
-- [ ] [Custom Skill] Confirm the administrator-approved configuration and test mailbox values are documented without secrets.
+- [ ] [Custom Skill] Confirm known open risks and deferred cases have explicit owners and disposition. [Approach 2]
+- [ ] [Custom Skill] Confirm evidence for schedule, validation, draft, alert, idempotency, recovery, and security behavior is recorded. [Approach 2]
+- [ ] [Custom Skill] Confirm the administrator-approved configuration and test mailbox values are documented without secrets. [Approach 1]
 
 ## 5. Documentation
 
