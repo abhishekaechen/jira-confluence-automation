@@ -702,3 +702,11 @@ The following requirements remain excluded and should not be implemented as back
 - Editing or writing back to source PowerPoint decks.
 - Automatically approving or changing project RAG status.
 - Budget, effort, or resource reporting unless added in a later requirements update.
+
+## Module 19 – GitHub Coding Agent Delegation Candidates
+
+- **Issue #1 – Reporting-period calculation:** A bounded date-window calculation with deterministic inputs and outputs, making boundary cases straightforward to test.
+- **Issue #2 – Configuration loading:** A contained parsing and validation task; valid, missing, and malformed settings can be tested without external services.
+- **Issue #7 – PPTX extraction:** Extraction can be scoped to `.pptx` fixtures with expected text and fields, enabling repeatable tests.
+- **Issue #10 – Deck validation:** Required-field, file-type, and deck-count checks have clear pass/fail cases that can be tested with sample decks.
+- **Issue #15 – Structured validation results:** A focused output-shape task whose fields and serialization can be verified with deterministic test results.
