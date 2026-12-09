@@ -432,39 +432,39 @@ Core Features may start after Phase 0A approval. Core work must use local implem
 
 #### Reporting period and configuration
 
-- [ ] [Custom Skill] Implement a reporting-period value object or function that calculates the previous Friday through Thursday window.
-- [ ] [Custom Skill] Implement configuration loading for S3 location, prefix, file-selection convention, workstream labels, project/team names, recipients, and report settings.
-- [ ] [Custom Skill] Define and implement an object-selection abstraction that the local core can test independently of AWS.
-- [ ] [Custom Skill] Implement object metadata capture for object key, version, ETag or equivalent identifier, and modification time.
-- [ ] [Custom Skill] Implement manifest support or configured date-based prefix selection as the canonical file-selection approach.
-- [ ] [Custom Skill] Implement deterministic selection for exactly four valid weekly decks.
+- [ ] [Custom Skill] Implement a reporting-period value object or function that calculates the previous Friday through Thursday window. [#1](https://github.com/abhishekaechen/jira-confluence-automation/issues/1)
+- [ ] [Custom Skill] Implement configuration loading for S3 location, prefix, file-selection convention, workstream labels, project/team names, recipients, and report settings. [#2](https://github.com/abhishekaechen/jira-confluence-automation/issues/2)
+- [ ] [Custom Skill] Define and implement an object-selection abstraction that the local core can test independently of AWS. [#3](https://github.com/abhishekaechen/jira-confluence-automation/issues/3)
+- [ ] [Custom Skill] Implement object metadata capture for object key, version, ETag or equivalent identifier, and modification time. [#4](https://github.com/abhishekaechen/jira-confluence-automation/issues/4)
+- [ ] [Custom Skill] Implement manifest support or configured date-based prefix selection as the canonical file-selection approach. [#5](https://github.com/abhishekaechen/jira-confluence-automation/issues/5)
+- [ ] [Custom Skill] Implement deterministic selection for exactly four valid weekly decks. [#6](https://github.com/abhishekaechen/jira-confluence-automation/issues/6)
 
 #### Deck extraction and validation
 
-- [ ] [Custom Skill] Implement `.pptx` deck text and field extraction.
-- [ ] [Custom Skill] Implement legacy `.ppt` handling only if approved and only with a documented conversion or parser decision.
-- [ ] [Custom Skill] Validate reporting-period membership for selected deck objects.
-- [ ] [Custom Skill] Validate the expected deck count, file type, and required template fields:
+- [ ] [Custom Skill] Implement `.pptx` deck text and field extraction. [#7](https://github.com/abhishekaechen/jira-confluence-automation/issues/7)
+- [ ] [Custom Skill] Implement legacy `.ppt` handling only if approved and only with a documented conversion or parser decision. [#8](https://github.com/abhishekaechen/jira-confluence-automation/issues/8)
+- [ ] [Custom Skill] Validate reporting-period membership for selected deck objects. [#9](https://github.com/abhishekaechen/jira-confluence-automation/issues/9)
+- [ ] [Custom Skill] Validate the expected deck count, file type, and required template fields: [#10](https://github.com/abhishekaechen/jira-confluence-automation/issues/10)
   - Status
   - Achievements
   - Milestones
   - Risks
   - Plans
   - Owner
-- [ ] [Custom Skill] Preserve slide numbers and source references for each extracted claim.
-- [ ] [Custom Skill] Detect missing fields and classify them as missing information rather than inferred progress.
-- [ ] [Custom Skill] Detect duplicate updates and ambiguous or extra candidate files.
-- [ ] [Custom Skill] Stop validation safely when a deck is invalid or ambiguous.
-- [ ] [Custom Skill] Produce structured, non-sensitive validation results for operational logging.
-- [ ] [Custom Skill] Implement a canonical claim/citation model shared by extraction, Bedrock validation, PDF rendering, and tests.
-- [ ] [Custom Skill] Define and implement refresh behavior for changed or replaced objects.
+- [ ] [Custom Skill] Preserve slide numbers and source references for each extracted claim. [#11](https://github.com/abhishekaechen/jira-confluence-automation/issues/11)
+- [ ] [Custom Skill] Detect missing fields and classify them as missing information rather than inferred progress. [#12](https://github.com/abhishekaechen/jira-confluence-automation/issues/12)
+- [ ] [Custom Skill] Detect duplicate updates and ambiguous or extra candidate files. [#13](https://github.com/abhishekaechen/jira-confluence-automation/issues/13)
+- [ ] [Custom Skill] Stop validation safely when a deck is invalid or ambiguous. [#14](https://github.com/abhishekaechen/jira-confluence-automation/issues/14)
+- [ ] [Custom Skill] Produce structured, non-sensitive validation results for operational logging. [#15](https://github.com/abhishekaechen/jira-confluence-automation/issues/15)
+- [ ] [Custom Skill] Implement a canonical claim/citation model shared by extraction, Bedrock validation, PDF rendering, and tests. [#16](https://github.com/abhishekaechen/jira-confluence-automation/issues/16)
+- [ ] [Custom Skill] Define and implement refresh behavior for changed or replaced objects. [#17](https://github.com/abhishekaechen/jira-confluence-automation/issues/17)
 
 #### Refresh core interface
 
-- [ ] [Custom Skill] **Core interface:** Implement newly added or changed object discovery behind an abstraction, initially backed by local fixtures or a test adapter.
-- [ ] [Custom Skill] Implement refresh validation that accepts or rejects deck objects without generating a stakeholder report.
-- [ ] [Custom Skill] Implement reconciliation of objects changed or replaced after daily refresh and before weekly report generation.
-- [ ] [Custom Skill] Revalidate the selected deck set immediately before report generation.
+- [ ] [Custom Skill] **Core interface:** Implement newly added or changed object discovery behind an abstraction, initially backed by local fixtures or a test adapter. [#18](https://github.com/abhishekaechen/jira-confluence-automation/issues/18)
+- [ ] [Custom Skill] Implement refresh validation that accepts or rejects deck objects without generating a stakeholder report. [#19](https://github.com/abhishekaechen/jira-confluence-automation/issues/19)
+- [ ] [Custom Skill] Implement reconciliation of objects changed or replaced after daily refresh and before weekly report generation. [#20](https://github.com/abhishekaechen/jira-confluence-automation/issues/20)
+- [ ] [Custom Skill] Revalidate the selected deck set immediately before report generation. [#21](https://github.com/abhishekaechen/jira-confluence-automation/issues/21)
 
 ### Phase 2 - Report generation core
 
