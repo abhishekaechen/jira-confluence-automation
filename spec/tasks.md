@@ -1,4 +1,4 @@
-# Development Tasks: Jira/Confluence Automation Learning Prototype
+﻿# Development Tasks: Jira/Confluence Automation Learning Prototype
 
 **Inputs**: [constitution.md](./constitution.md),
 [specification.md](./specification.md), [clarify.md](./clarify.md), and
@@ -55,7 +55,7 @@ of scope.
   foundation. **Acceptance:** malformed requests and unauthorized identities
   receive documented non-success responses without exposing stack traces or
   sensitive content.
-- [ ] **T008 - Verify backend setup milestone.** Check the Phase 1 foundation
+- [x] **T008 - Verify backend setup milestone.** Check the Phase 1 foundation
   with isolated local resources. **Depends:** T002, T003, T004, T005, T006,
   T007. **Deliverables:** recorded foundation check results and local setup
   instructions. **Acceptance:** backend startup, migration, repository,
@@ -63,26 +63,26 @@ of scope.
 
 ## Phase 2: Frontend setup
 
-- [ ] **T009 - Set up the React and Vite frontend.** Add development and test
+- [x] **T009 - Set up the React and Vite frontend.** Add development and test
   entry points using React 18 and Vite. **Depends:** T008. **Deliverables:**
   frontend scaffold and lockfile. **Acceptance:** the frontend starts locally
   and its test entry point runs independently.
-- [ ] **T010 - Add frontend container configuration.** Extend local Compose
+- [x] **T010 - Add frontend container configuration.** Extend local Compose
   setup for the frontend and single backend process. **Depends:** T002, T007,
   T009. **Deliverables:** service Dockerfiles and Compose configuration.
   **Acceptance:** local services can start without real service configuration;
   PostgreSQL remains version 15 and existing volumes are preserved.
-- [ ] **T011 - Create screen skeletons and navigation.** Provide preview,
+- [x] **T011 - Create screen skeletons and navigation.** Provide preview,
   confirmation, and operation-status screens with basic loading and error
   placeholders. **Depends:** T009. **Deliverables:** UI skeleton and navigation.
   **Acceptance:** a learner can navigate among all three screens without
   triggering a simulated page creation.
-- [ ] **T012 - Implement the local API client.** Add client methods for the
+- [x] **T012 - Implement the local API client.** Add client methods for the
   three application endpoints and pass the selected mock identity.
   **Depends:** T005, T006, T009. **Deliverables:** frontend API boundary and
   focused tests. **Acceptance:** requests and safe error handling follow the
   contracts using a stubbed application API; no external endpoint is used.
-- [ ] **T013 - Verify frontend setup milestone.** Check frontend startup,
+- [x] **T013 - Verify frontend setup milestone.** Check frontend startup,
   navigation, API boundary, and mock-identity labeling. **Depends:** T010,
   T011, T012. **Deliverables:** focused test results and local instructions.
   **Acceptance:** all three skeleton screens and the stubbed API boundary work
