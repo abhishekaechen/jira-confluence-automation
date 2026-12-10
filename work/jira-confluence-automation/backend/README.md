@@ -31,12 +31,24 @@ unknown values throw `MockIdentityError` with code `INVALID_MOCK_IDENTITY`.
 user owns the resource's `mockOwnerId`; missing, invalid, or mismatched data
 throws `MockOwnershipError` with code `MOCK_RESOURCE_NOT_FOUND`. These distinct
 errors let future HTTP integration map identity failures to 401 and ownership
-failures to the same 404 as a missing resource. No routes or middleware are
-wired here.
+failures to the same 404 as a missing resource.
 
 This is an explicitly impersonable local identity selector, **not
 authentication**. It is unsuitable for real authentication or production
 security. Use it only locally with synthetic data.
+
+## API skeleton
+
+The three documented API routes require a valid mock identity. The POST routes
+also require `application/json` and parse JSON bodies with a 100 KB limit.
+Errors use fixed JSON messages; oversized bodies receive 413 and unsupported
+body encodings receive 415. Identity is checked before content type and body
+parsing. Request-schema validation and feature behavior are not implemented.
+
+All three routes are temporary development stubs: after the middleware accepts
+the request, they return 501 with category `internal_error` and a fixed
+not-implemented message. This placeholder response is not part of the T005
+feature contract and will be replaced when those features are implemented.
 
 The database pool is created explicitly with `createDatabasePool()` from
 `src/persistence/database.js`; it does not connect on import or server startup.
@@ -69,5 +81,5 @@ A missing lookup returns `null`. A preview-ID conflict throws
 safe message and, for PostgreSQL-originated errors where available, a SQLSTATE.
 Network errors are not reported as SQLSTATE. Errors do not include query
 parameters or database error details. The caller owns pool shutdown via
-`pool.end()`. No application routes, authentication, or Jira/Confluence
-integrations are implemented.
+`pool.end()`. No feature implementations, real authentication, or
+Jira/Confluence integrations are implemented.
