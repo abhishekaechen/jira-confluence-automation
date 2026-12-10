@@ -8,6 +8,9 @@ const routes = [
   ['POST', '/api/operations'],
   ['GET', '/api/operations/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa']
 ];
+const unavailableRoutes = [
+  ['GET', '/api/operations/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa']
+];
 
 let server;
 let baseUrl;
@@ -34,8 +37,8 @@ async function checkError(response, status, category, message) {
   assert.deepEqual(await response.json(), { error: { category, message } });
 }
 
-test('known users reach the temporary unimplemented route boundaries', async () => {
-  for (const [method, path] of routes) {
+test('known users receive a safe unavailable response when operation lookup is not wired', async () => {
+  for (const [method, path] of unavailableRoutes) {
     const options = {
       method,
       headers: { 'X-Mock-User-Id': userId.toUpperCase() }
@@ -44,9 +47,21 @@ test('known users reach the temporary unimplemented route boundaries', async () 
       options.headers['Content-Type'] = 'application/json; charset=utf-8';
       options.body = '{}';
     }
-    await checkError(await fetch(`${baseUrl}${path}`, options), 501, 'internal_error',
-      'This feature is not implemented.');
+    await checkError(await fetch(`${baseUrl}${path}`, options), 503, 'service_unavailable',
+      'A required local service is unavailable.');
   }
+});
+
+test('operation confirmation reports an unavailable local service when not wired', async () => {
+  const response = await fetch(`${baseUrl}/api/operations`, {
+    method: 'POST',
+    headers: {
+      'X-Mock-User-Id': userId,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({ previewId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa' })
+  });
+  await checkError(response, 503, 'service_unavailable', 'A required local service is unavailable.');
 });
 
 test('each route rejects missing and unknown identities before processing requests', async () => {
@@ -89,7 +104,7 @@ test('JSON body size limit is enforced with safe errors', async () => {
   assert.equal(Buffer.byteLength(accepted), 100 * 1024);
   await checkError(await fetch(`${baseUrl}/api/previews`, {
     method: 'POST', headers, body: accepted
-  }), 501, 'internal_error', 'This feature is not implemented.');
+  }), 400, 'invalid_request', 'The request body is invalid.');
   await checkError(await fetch(`${baseUrl}/api/previews`, {
     method: 'POST', headers, body: makeBody(100 * 1024 + 1)
   }), 413, 'invalid_request', 'The request body is too large.');

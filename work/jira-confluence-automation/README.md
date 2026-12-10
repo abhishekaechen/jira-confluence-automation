@@ -71,12 +71,64 @@ try {
 The SQL test rolls back its synthetic test data. Close the test
 PowerShell session afterwards to discard its environment variables.
 
+## Start the application
+
+The backend performs startup recovery against the `operations` table, so
+start PostgreSQL and apply the migration before starting the application.
+With the local `.env` configured as above, from this directory run:
+
+``` powershell
+docker compose up -d db
+# Apply the migration using the command in the previous section.
+docker compose up -d --build backend frontend
+docker compose ps
+```
+
+The frontend is available at `http://localhost:5173/`; its `/api` requests
+are proxied to the local backend container. The backend is published on
+`http://localhost:3001/`. For a local, non-containerized backend, set
+`POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `POSTGRES_HOST`, and
+`POSTGRES_PORT` in that process environment, then run
+`npm.cmd --prefix backend start`; the Vite proxy defaults to
+`http://127.0.0.1:3000` and can be changed with `API_PROXY_TARGET`.
+
+To stop the Compose services while preserving the database volume:
+
+``` powershell
+docker compose stop frontend backend db
+```
+
+Do not use `docker compose down --volumes` as a shutdown or cleanup step.
+The Compose database reads its initial user/password/database settings only
+when its named volume is empty; changing `.env` does not reconfigure an
+existing database.
+
+## Application checks
+
+From this directory, the database-independent backend suite and frontend
+checks are:
+
+``` powershell
+npm.cmd --prefix backend ci
+npm.cmd --prefix backend test
+npm.cmd --prefix frontend ci
+npm.cmd --prefix frontend test
+npm.cmd --prefix frontend run lint
+npm.cmd --prefix frontend run build
+```
+
+The backend suite does not require PostgreSQL. Run `npm.cmd --prefix backend
+run test:db` only after configuring the dedicated isolated test database
+described below; never point it at a development or existing project
+database.
+
 ## Repository integration test
 
 Use a fresh PowerShell session to create another isolated project.
 Change port 55432 if it is in use. The test uses its own explicit
-connection variables, does not touch the development database, and rolls
-back its synthetic rows.
+connection variables and does not touch the development database. It may
+leave synthetic operation metadata in this fresh test database; stop only
+the test container and retain its volume instead of deleting or resetting it.
 
 ``` powershell
 $id = [guid]::NewGuid().ToString('N').Substring(0, 12)
@@ -103,9 +155,11 @@ try {
 ```
 
 The isolated volume is preserved. Close the test session to discard its
-environment variables. The backend does not connect at startup or
-contact Jira or Confluence. Backend configuration and unit tests are
-documented in [backend/README.md](./backend/README.md).
+environment variables. The backend uses PostgreSQL for operation metadata
+and performs pending-operation recovery before accepting requests. It uses
+synthetic fixtures and in-memory mock adapters only; it does not contact Jira
+or Confluence. Backend configuration, API behavior, startup, and unit tests
+are documented in [backend/README.md](./backend/README.md).
 
 ## React frontend
 
@@ -136,9 +190,65 @@ npm.cmd --prefix frontend test
 npm.cmd --prefix frontend run lint
 ```
 
-Vitest uses jsdom and React Testing Library for component tests. The
-initial test verifies that the React application renders successfully.
+Vitest uses jsdom and React Testing Library for component tests. The Preview
+screen submits a manual synthetic issue ID to the local backend and displays
+the returned fields and missing-field markers. The Confirmation screen shows
+the immutable preview and destination, requires an explicit action, and
+displays the backend operation outcome. The Operation Status screen accepts an
+operation ID and displays its authorized status and known simulated page
+reference using the local GET API. Lookup is read-only and does not reconcile
+uncertain outcomes. When a new confirmation becomes uncertain, the backend
+checks mock evidence keyed by operation ID before responding: matching evidence
+records success, while absent evidence remains uncertain. Repeating an
+existing uncertain operation does not replay creation or reconcile again, so
+an operation may remain uncertain if evidence appears only later. The frontend
+contacts only the local API and no external Jira or Confluence service.
 
-The frontend is currently a starter application. Preview, confirmation,
-operation-status screens, and backend API integration are not
-implemented yet. No Jira or Confluence services are contacted.
+## API behavior and limitations
+
+All three endpoints are local and require the fixed synthetic
+`X-Mock-User-Id`; this header selects an impersonable mock identity and is
+not authentication. `POST /api/previews` accepts a manual issue ID, returns
+the fixture-backed immutable preview, and never creates a page. Unknown and
+inaccessible issue IDs share the same safe 404. `POST /api/operations`
+accepts only a preview ID and represents explicit confirmation; an atomic
+database claim allows at most one operation and simulated page per preview.
+The operation states are `pending`, `succeeded`, `failed`, and `uncertain`.
+Uncertain repeats return the existing operation and never replay the write.
+`GET /api/operations/{operationId}` returns only operation metadata and a
+known synthetic page reference; missing and unowned operations share the
+same safe 404. It is read-only and does not reconcile evidence. A newly
+uncertain confirmation checks operation-ID-keyed mock evidence before
+responding; later repeats do not recheck evidence or retry creation.
+
+Preview snapshots, mock page contents, and evidence are held in memory by
+the single backend process; PostgreSQL stores operation metadata only.
+Restarting loses temporary previews/pages/evidence. Startup marks unfinished
+pending operations uncertain without replaying them. Runtime confirmation
+reconciles a newly uncertain outcome only when matching operation-ID evidence
+exists. If evidence is absent at that check, a later repeat does not reconcile
+it and the operation may remain uncertain.
+This is a local learning prototype, not a production-ready integration or
+security boundary.
+
+### IP-16 verification record
+
+- Backend tests: **100/100 passed**; frontend tests: **40/40 passed**.
+- Frontend lint and production build passed.
+- Migration, migration SQL test, and repository integration passed against
+  isolated PostgreSQL 15 project `ip16-b10efd0aec2b`, database
+  `t004_test_b10efd0aec2b`. The schema contains only operation metadata;
+  no preview, page-content, or evidence columns were found. Its container
+  was stopped and its volume retained.
+- A Vite-proxied HTTP flow passed preview, five concurrent confirmations
+  converging on one operation, repeat confirmation, owner lookup, all four
+  operation states, uncertain repeat, and identical missing/unowned 404s.
+  The new preview had exactly one operation row.
+- Browser-driven end-to-end verification remains **unverified**. The browser
+  rendered the Preview screen, but the operation-status interaction could not
+  run because the browser tool returned “Page not found”; do not treat the
+  partial preview/confirmation attempt as a completed browser workflow.
+- The later reassessment reran all checks against a fresh isolated PostgreSQL
+  15 project/database and a Vite-proxied HTTP flow; see
+  [checklist.md](../../spec/checklist.md) for its project, database, schema,
+  response-shape, concurrency, and authorization evidence.

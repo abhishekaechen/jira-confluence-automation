@@ -22,6 +22,7 @@ test('repository works against isolated PostgreSQL with safe failure handling', 
     client = await pool.connect();
     await client.query('BEGIN');
     const repository = createOperationRepository(client);
+    const claimRepository = createOperationRepository(pool);
     const schema = await client.query(
       "SELECT column_name FROM information_schema.columns WHERE table_schema = 'public' AND table_name = 'operations' ORDER BY column_name"
     );
@@ -67,6 +68,114 @@ test('repository works against isolated PostgreSQL with safe failure handling', 
         !error.message.includes(operation.operationId) && !error.message.includes(env.POSTGRES_PASSWORD)
     );
     await client.query('ROLLBACK TO SAVEPOINT duplicate_operation');
+
+    const previewId = randomUUID();
+    const candidates = Array.from({ length: 10 }, () => ({
+      operationId: randomUUID(),
+      previewId,
+      mockOwnerId: randomUUID(),
+      status: 'pending'
+    }));
+    const claims = await Promise.all(
+      candidates.map((candidate) => claimRepository.claimOperation(candidate))
+    );
+    const winners = claims.filter((claim) => claim.claimed);
+    assert.equal(winners.length, 1, 'Exactly one concurrent claimant must insert the operation');
+    for (const claim of claims) {
+      assert.deepEqual(claim.operation, winners[0].operation);
+    }
+    assert.deepEqual(await claimRepository.findByPreviewId(previewId.toUpperCase()), winners[0].operation);
+
+    const repeated = await claimRepository.claimOperation({
+      operationId: randomUUID(),
+      previewId,
+      mockOwnerId: randomUUID(),
+      status: 'pending'
+    });
+    assert.equal(repeated.claimed, false);
+    assert.deepEqual(repeated.operation, winners[0].operation);
+
+    const separatePreview = await claimRepository.claimOperation({
+      operationId: randomUUID(),
+      previewId: randomUUID(),
+      mockOwnerId: randomUUID(),
+      status: 'pending'
+    });
+    assert.equal(separatePreview.claimed, true);
+    assert.notEqual(separatePreview.operation.previewId, winners[0].operation.previewId);
+
+    const succeeded = {
+      ...winners[0].operation,
+      status: 'succeeded',
+      simulatedPageReference: randomUUID(),
+      safeErrorCategory: null
+    };
+    assert.deepEqual(await claimRepository.completePendingOperation(succeeded), succeeded);
+    assert.deepEqual(await claimRepository.findById(succeeded.operationId), succeeded);
+    assert.deepEqual(await claimRepository.completePendingOperation({
+      ...succeeded,
+      status: 'failed',
+      simulatedPageReference: null,
+      safeErrorCategory: 'adapter_failure'
+    }), succeeded);
+
+    for (const [status, safeErrorCategory] of [
+      ['failed', 'adapter_failure'],
+      ['uncertain', 'uncertain_outcome']
+    ]) {
+      const claim = await claimRepository.claimOperation({
+        operationId: randomUUID(),
+        previewId: randomUUID(),
+        mockOwnerId: randomUUID(),
+        status: 'pending'
+      });
+      assert.equal(claim.claimed, true);
+      const outcome = {
+        ...claim.operation,
+        status,
+        simulatedPageReference: null,
+        safeErrorCategory
+      };
+      assert.deepEqual(await claimRepository.completePendingOperation(outcome), outcome);
+      assert.deepEqual(await claimRepository.findById(outcome.operationId), outcome);
+    }
+
+    const pendingWithoutEvidence = await claimRepository.claimOperation({
+      operationId: randomUUID(),
+      previewId: randomUUID(),
+      mockOwnerId: randomUUID(),
+      status: 'pending'
+    });
+    const recovered = await claimRepository.recoverPendingOperations();
+    assert.deepEqual(
+      recovered.map(({ operationId }) => operationId).sort(),
+      [separatePreview.operation.operationId, pendingWithoutEvidence.operation.operationId].sort()
+    );
+
+    const expectedUncertain = {
+      ...separatePreview.operation,
+      status: 'uncertain',
+      simulatedPageReference: null,
+      safeErrorCategory: 'uncertain_outcome'
+    };
+    assert.deepEqual(await claimRepository.findById(expectedUncertain.operationId), expectedUncertain);
+    const evidenceReference = randomUUID();
+    const recoveredSuccess = {
+      ...expectedUncertain,
+      status: 'succeeded',
+      simulatedPageReference: evidenceReference,
+      safeErrorCategory: null
+    };
+    assert.deepEqual(await claimRepository.completeUncertainOperation(
+      expectedUncertain.operationId.toUpperCase(),
+      evidenceReference.toUpperCase()
+    ), recoveredSuccess);
+    assert.deepEqual(await claimRepository.findById(expectedUncertain.operationId), recoveredSuccess);
+
+    const noEvidence = await claimRepository.findById(pendingWithoutEvidence.operation.operationId);
+    assert.equal(noEvidence.status, 'uncertain');
+    assert.equal(noEvidence.simulatedPageReference, null);
+    assert.equal(noEvidence.safeErrorCategory, 'uncertain_outcome');
   } finally {
     try {
       if (client) {

@@ -6,6 +6,8 @@ const {
   MockOwnershipError,
   resolveMockIdentity
 } = require('../identity/mock-identity');
+const { MockJiraLookupError } = require('../adapters/mock-jira-adapter');
+const { UUID_V4 } = require('../operations/shared');
 
 class RequestError extends Error {
   constructor(status, message) {
@@ -35,6 +37,48 @@ function requireJson(req, res, next) {
 }
 
 const jsonParser = express.json({ limit: '100kb' });
+
+function validatePreviewRequest(req, res, next) {
+  const body = req.body;
+  if (body === null || typeof body !== 'object' || Array.isArray(body)) {
+    return next(new RequestError(400, 'The request body is invalid.'));
+  }
+
+  const keys = Object.keys(body);
+  if (
+    keys.length !== 1 ||
+    !Object.prototype.hasOwnProperty.call(body, 'issueId') ||
+    typeof body.issueId !== 'string'
+  ) {
+    return next(new RequestError(400, 'The request body is invalid.'));
+  }
+
+  const issueId = body.issueId.trim();
+  if (issueId === '') {
+    return next(new RequestError(400, 'The request body is invalid.'));
+  }
+
+  res.locals.issueId = issueId;
+  next();
+}
+
+function validateOperationRequest(req, res, next) {
+  const body = req.body;
+  if (
+    body === null
+    || typeof body !== 'object'
+    || Array.isArray(body)
+    || Object.keys(body).length !== 1
+    || !Object.prototype.hasOwnProperty.call(body, 'previewId')
+    || typeof body.previewId !== 'string'
+    || !UUID_V4.test(body.previewId)
+  ) {
+    return next(new RequestError(400, 'The request body is invalid.'));
+  }
+
+  res.locals.previewId = body.previewId.toLowerCase();
+  next();
+}
 
 function parseJson(req, res, next) {
   jsonParser(req, res, (error) => {
@@ -77,9 +121,35 @@ function handleError(error, req, res, next) {
       error: { category: 'invalid_request', message: error.message }
     });
   }
+  if (error instanceof MockJiraLookupError) {
+    if (error.category === 'not_found') {
+      return notFound(req, res);
+    }
+
+    const responses = {
+      invalid_request: [400, 'The request body is invalid.'],
+      rate_limited: [429, 'The mock source is temporarily rate limited.'],
+      adapter_failure: [502, 'The mock source adapter failed.'],
+      service_unavailable: [503, 'A required local service is unavailable.']
+    };
+    if (Object.prototype.hasOwnProperty.call(responses, error.category)) {
+      const [status, message] = responses[error.category];
+      return res.status(status).json({
+        error: { category: error.category, message }
+      });
+    }
+  }
   res.status(500).json({
     error: { category: 'internal_error', message: 'An unexpected error occurred.' }
   });
 }
 
-module.exports = { mockIdentity, requireJson, parseJson, notFound, handleError };
+module.exports = {
+  mockIdentity,
+  requireJson,
+  parseJson,
+  validatePreviewRequest,
+  validateOperationRequest,
+  notFound,
+  handleError
+};
