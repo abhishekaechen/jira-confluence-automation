@@ -17,6 +17,27 @@ runs the isolated unit and server tests without a database. The separately
 invoked `npm.cmd run test:db` requires the isolated test database described in
 the [project README](../README.md).
 
+## Local mock identity
+
+`src/identity/mock-identity.js` defines `MOCK_USER_ID_HEADER`
+(`X-Mock-User-Id`) and resolves its supplied value with
+`resolveMockIdentity(value)`. The fixed synthetic user IDs are
+`aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa` and
+`bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb`. UUID input is case-insensitive;
+the returned, immutable user has a lowercase `id`. Missing, malformed, and
+unknown values throw `MockIdentityError` with code `INVALID_MOCK_IDENTITY`.
+
+`requireMockOwnership(user, resource)` returns normally only when the known
+user owns the resource's `mockOwnerId`; missing, invalid, or mismatched data
+throws `MockOwnershipError` with code `MOCK_RESOURCE_NOT_FOUND`. These distinct
+errors let future HTTP integration map identity failures to 401 and ownership
+failures to the same 404 as a missing resource. No routes or middleware are
+wired here.
+
+This is an explicitly impersonable local identity selector, **not
+authentication**. It is unsuitable for real authentication or production
+security. Use it only locally with synthetic data.
+
 The database pool is created explicitly with `createDatabasePool()` from
 `src/persistence/database.js`; it does not connect on import or server startup.
 Set `POSTGRES_USER`, `POSTGRES_PASSWORD`, and `POSTGRES_DB` in the process
