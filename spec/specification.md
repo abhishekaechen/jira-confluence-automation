@@ -220,7 +220,7 @@ cross-process concurrency details belong in a later technical plan.
 
 These are illustrative application interfaces, not Jira or Confluence
 endpoints; detailed payloads, validation, status codes, and error formats are
-to be specified during planning.
+defined in the [local API contracts](./api-contracts.md).
 
 | Method and path | Purpose |
 |---|---|

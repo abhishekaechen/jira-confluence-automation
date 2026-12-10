@@ -38,7 +38,7 @@ of scope.
   connection and repository boundary. **Acceptance:** an isolated test can
   insert and read synthetic operation metadata, reject a duplicate preview ID,
   and surface database errors.
-- [ ] **T005 - Specify local API contracts.** Define request, response,
+- [x] **T005 - Specify local API contracts.** Define request, response,
   authorization, and error shapes for preview, confirmation, and operation
   lookup. **Depends:** T001. **Deliverables:** application API contract
   documentation. **Acceptance:** all three endpoints and success, invalid

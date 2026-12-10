@@ -121,22 +121,19 @@ implementation, following existing project conventions.
 ## 6. Application API Approach
 
 These are local application endpoints, not Jira or Confluence API endpoints.
-All requests use the mock identity mechanism described below. Final JSON
-validation and response contracts should be documented with the implementation.
+All requests use the mock identity mechanism described below. The normative
+JSON schemas, mock identity convention, response envelopes, status codes,
+ownership behavior, and uncertain-outcome rules are documented in
+[api-contracts.md](./api-contracts.md).
 
-| Endpoint | Request | Successful response |
+| Endpoint | Request | Response behavior |
 |---|---|---|
 | `POST /api/previews` | JSON `issueId`: nonempty string identifying a synthetic fixture. | `201` with `previewId`, read-only source fields, missing indicators, synthetic reference, and mock destination. |
-| `POST /api/operations` | JSON `previewId`; the request represents explicit confirmation of that preview. | `201` for a new completed simulation or `202` for pending/uncertain work; an existing operation returns `200` with its existing status and reference if known. |
+| `POST /api/operations` | JSON `previewId`; the request represents explicit confirmation of that preview. | `201` for a new succeeded simulation, `202` for pending/uncertain work, `200` for repeated confirmation, and a documented safe failure response for a new failed operation. |
 | `GET /api/operations/{operationId}` | Operation identifier in the path. | `200` with the authorized operation's status, safe error category if applicable, and simulated reference when known. |
 
-Reject invalid input with `400`, missing or inaccessible mock resources with a
-nondisclosing `404`, and unauthorized mock identities with `401` or `403` as
-appropriate. Surface simulated rate limiting and unavailable dependencies with
-appropriate non-success responses and a stable, safe error category. Never
-return a success-shaped response for a failure; an uncertain result is
-explicitly marked and does not imply page creation. Do not return stack traces,
-secrets, or another user's data.
+Implementations must follow the linked contracts and must not return stack
+traces, secrets, or another user's data.
 
 ## 7. Mock Authentication and Authorization
 
@@ -242,8 +239,9 @@ project-owner constitution ratification remains pending.
 - Set up PostgreSQL 15 in Docker, local Compose configuration, a versioned
   migration for minimal synthetic operation metadata, and parameterized access.
   Preserve existing data and volumes.
-- Define the three local application endpoint contracts in section 6, including
-  request and response shapes, mock authorization, and error categories.
+- Use the local application endpoint contracts in
+  [api-contracts.md](./api-contracts.md), including request and response
+  shapes, mock authorization, and error categories.
 - Establish mock identity resolution and owner-authorization checks, with
   synthetic identities only. Mock auth is not real security.
 
