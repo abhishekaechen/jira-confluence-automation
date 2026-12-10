@@ -1,263 +1,252 @@
 # Feature Specification: Jira/Confluence Automation
 
-**Status**: Draft learning example; project-owner approval required  
-**Input**: Project name, technology constraints, and
-[constitution](./constitution.md)
+**Status**: Learning-prototype scope agreed for this exercise; the
+[constitution](./constitution.md) remains draft pending project-owner
+ratification. This is not an approved production system.
 
 ## Purpose and Scope
 
-**Proposed assumption, requiring project-owner approval:** A team member selects
-a Jira issue, previews a summary, and explicitly requests creation of a
-Confluence page containing that summary and a reference to the source issue.
-The example illustrates a small automation; it is not an approved business
-requirement.
+Demonstrate a small, mock-only workflow: a learner manually enters a synthetic
+Jira issue ID, reviews its available fields, and explicitly confirms a simulated
+page creation in a predefined mock Confluence destination. No Jira or
+Confluence service is contacted and nothing is published.
 
-The proposed benefit is to reduce manual copying while letting a user check
-information before anything is written to Confluence.
+The workflow, acceptance criteria, and mock behaviors below apply only to this
+learning exercise. They do not establish production business requirements,
+permissions, policies, or deployment approval.
 
-All user stories, use cases, functional requirements, success criteria, screens,
-endpoints, data model, and scope boundaries below are proposed assumptions
-requiring project-owner approval. Security, testing, documentation, and
-technology constraints additionally follow the draft constitution; its own
-ratification remains pending.
+### Users
 
-### Proposed Target Users
+- **Learner**: uses a mock identity to preview a synthetic issue, confirm a
+  simulated creation, and inspect their mock operations.
+- **Unauthorized mock user**: exercises denied-access behavior in tests.
 
-- **Team member**: finds an issue, reviews a preview, and requests page creation.
-- **Administrator**: provides approved integration configuration and manages
-  access through an authorized mechanism.
-
-The actual users, access rules, and responsibilities are
-**NEEDS CLARIFICATION**.
+Mock authentication and authorization are demonstrations, not security
+controls suitable for real users or confidential data.
 
 ## User Scenarios and Testing
 
-### User Story 1 - Preview an Issue Summary (P1, Proposed)
+### User Story 1 - Preview a Synthetic Issue (P1)
 
-As a team member, I want to preview a summary of a selected Jira issue so that
-I can check the information before creating a page.
+As a learner, I want to enter an issue ID and inspect its source fields before
+creating anything.
 
-**Why this priority**: Reviewing source information is the foundation of the
-example workflow.
-
-**Independent test**: Using a synthetic issue and mocked integration, request
-a preview and check its contents without creating a Confluence page.
+**Independent test**: Request a preview for a synthetic issue using the mock
+Jira adapter; verify the fields and that no simulated page is created.
 
 **Acceptance scenarios**:
 
-1. **Given** an authorized user and an accessible issue, **when** the user
-   requests a preview, **then** the system displays the proposed page title,
-   issue summary, status, description, and a reference to the source issue.
-2. **Given** missing issue information, **when** a preview is generated,
-   **then** the missing information is identified rather than invented.
-3. **Given** an inaccessible or nonexistent issue, **when** a preview is
-   requested, **then** an actionable error is displayed and no page is created.
+1. **Given** a mock-authorized learner and an existing synthetic issue, **when**
+   they enter its ID, **then** the read-only preview shows its available issue
+   summary field, status, description, and synthetic issue reference.
+2. **Given** a missing field, **when** the preview is displayed, **then** it is
+   labeled missing; the system neither invents its value nor generates an AI
+   summary.
+3. **Given** an invalid, missing, or inaccessible issue ID, **when** the
+   learner requests a preview, **then** an appropriate safe error is shown and
+   no simulated page is created.
 
-### User Story 2 - Create a Page After Review (P1, Proposed)
+### User Story 2 - Confirm Simulated Page Creation (P1)
 
-As a team member, I want to explicitly create a Confluence page from the
-reviewed preview so that I can share the issue summary.
+As a learner, I want to confirm a read-only preview before a mock page is
+created, so that I can observe the confirmation boundary.
 
-**Why this priority**: Page creation is the proposed automation's outcome.
-
-**Independent test**: With a synthetic reviewed preview and mocked integration,
-confirm creation and check the recorded page reference and result.
-
-**Acceptance scenarios**:
-
-1. **Given** a reviewed preview and authorized access, **when** the user
-   explicitly confirms creation, **then** one page is created in the approved
-   destination with the reviewed content and source issue reference.
-2. **Given** a preview that has not been confirmed, **when** it is displayed,
-   **then** no Confluence page is created.
-3. **Given** a repeated request for the same creation operation, **when** the
-   prior outcome is known, **then** the existing result is returned rather than
-   creating a duplicate page.
-4. **Given** an uncertain creation outcome, **when** the system cannot confirm
-   whether a page was created, **then** it reports the uncertainty and does not
-   blindly create another page.
-
-### User Story 3 - Inspect an Operation (P2, Proposed)
-
-As a team member, I want to see the outcome of my page-creation request so that
-I can distinguish success, failure, and an uncertain result.
-
-**Why this priority**: Accurate feedback supports safe recovery.
-
-**Independent test**: Use synthetic operation records to display successful,
-failed, and uncertain outcomes without invoking an external service.
+**Independent test**: Confirm a synthetic preview using the mock Confluence
+adapter and inspect its simulated result.
 
 **Acceptance scenarios**:
 
-1. **Given** a completed operation, **when** an authorized user opens it,
-   **then** the system displays its outcome and the page reference, if created.
-2. **Given** a failed or uncertain operation, **when** the user opens it,
-   **then** the system shows an appropriate status and safe guidance, not a
-   success message.
-3. **Given** an unauthorized user, **when** they request an operation,
-   **then** access is denied without exposing its contents.
+1. **Given** an authorized learner and a valid preview, **when** the learner
+   explicitly confirms, **then** one simulated page containing the reviewed
+   fields and synthetic issue reference is created at the predefined mock
+   destination; no real service is contacted.
+2. **Given** a preview without confirmation, **when** it is viewed or
+   dismissed, **then** no page is simulated.
+3. **Given** the same preview is confirmed repeatedly or concurrently,
+   **when** requests are processed, **then** they refer to one operation and
+   produce at most one simulated page.
+4. **Given** a simulated creation outcome is uncertain, **when** the operation
+   is inspected or repeated, **then** it remains uncertain and no new page is
+   created until the mock outcome is reconciled.
+
+### User Story 3 - Inspect Mock Operation Status (P2)
+
+As a learner, I want to inspect a mock operation's outcome, so that I can
+distinguish success from failure or uncertainty.
+
+**Independent test**: Inject synthetic pending, succeeded, failed, and
+uncertain outcomes and inspect them without external services.
+
+**Acceptance scenarios**:
+
+1. **Given** a succeeded operation, **when** its authorized learner inspects
+   it, **then** its status and simulated page reference are shown.
+2. **Given** a failed or uncertain operation, **when** it is inspected,
+   **then** its actual status and safe guidance are shown without claiming
+   success.
+3. **Given** an unauthorized mock user, **when** they request another user's
+   operation or preview, **then** access is denied without returning its data.
 
 ### Edge Cases
 
-- An issue has no description or other requested field: identify it as missing.
-- The issue changes after preview: create only from the reviewed snapshot or
-  require a fresh preview; the choice is **NEEDS CLARIFICATION**.
-- Jira or Confluence is unavailable, denies access, or rate-limits a request:
-  show an accurate failure; do not expose credentials or blindly retry a write.
-- A create response is lost: treat the outcome as uncertain until it can be
-  reconciled; do not automatically create a second page.
-- A page destination is missing or unauthorized: stop before creation and
-  identify the configuration or access problem.
-- A user repeats a confirmation or submits concurrent confirmations for the
-  same operation: prevent duplicate page creation.
-- No eligible issue is found: display an empty result without creating a page.
+- Unknown, empty, malformed, or inaccessible synthetic issue IDs produce a
+  safe error; no search or empty search-results flow is in scope.
+- Missing source fields are marked missing. The sample supports plain-text
+  synthetic fields; attachments, rich-content conversion, and large-content
+  policies are outside this exercise.
+- A preview is an immutable, read-only snapshot of the synthetic fields and
+  mock destination shown to the learner. Later fixture changes do not silently
+  alter that preview; the learner may request a new preview.
+- Different previews may intentionally produce separate mock pages with the
+  same title; repeated confirmations of one preview are not separate requests.
+- An unavailable preview or mock destination prevents creation and is reported
+  accurately; no substitute destination or content is guessed.
+- A simulated adapter failure or rate limit is surfaced. There is no automatic
+  write retry. A lost simulated response is uncertain until reconciled against
+  the mock's recorded outcome; if that evidence is unavailable, it stays
+  uncertain and fails closed.
+- A mock crash or interruption during creation must not be reported as
+  success. If the outcome cannot be established, retain or surface uncertainty
+  and do not create another page for that operation.
 
-## Proposed Use Cases
+## Use Cases
 
-| Use case | Trigger and proposed flow | Outcome |
+| Use case | Learning flow | Outcome |
 |---|---|---|
-| Select and preview | User supplies an issue identifier and requests a preview. The system retrieves the issue and displays a summary. | Preview or a clear error; no page write. |
-| Confirm page creation | User reviews a valid preview and explicitly confirms creation in an approved destination. | A page reference on success, or an accurate failure/uncertain outcome. |
-| Inspect an operation | Authorized user opens an existing operation. | Status and available page reference, without exposing unauthorized data. |
+| Preview | Enter an ID for a synthetic issue and request its read-only fields. | Preview or safe error; no page write. |
+| Confirm | Explicitly confirm the reviewed snapshot and predefined mock destination. | One simulated page or an accurate failed/uncertain result. |
+| Inspect | Open a mock operation as its authorized learner. | Status and simulated page reference when known. |
 
-## Proposed Requirements
+## Requirements
 
 ### Functional Requirements
 
-- **FR-001**: The system MUST allow an authorized user to provide a Jira issue
-  identifier and request a preview.
-- **FR-002**: The preview MUST show the issue summary, status, description,
-  source reference, and proposed page title; missing values MUST be identified.
-- **FR-003**: The system MUST NOT create a page until the user explicitly
-  confirms the preview.
-- **FR-004**: A confirmed operation MUST create a Confluence page in an approved,
-  configured destination containing the reviewed summary and source reference.
-- **FR-005**: The system MUST record the operation's status and, on success,
-  the created page reference, so an authorized user can inspect the outcome.
-- **FR-006**: Repeated or concurrent confirmations of the same operation MUST
-  NOT create duplicate pages. An uncertain external outcome MUST be surfaced
-  for reconciliation rather than blindly retried.
-- **FR-007**: The system MUST validate requests and enforce access checks on
-  previews, creation, and operation history. Authentication and authorization
-  details are **NEEDS CLARIFICATION**.
-- **FR-008**: The system MUST surface unavailable services, access failures,
-  invalid input, and rate limits without reporting success or exposing secrets.
-- **FR-009**: Administrators MUST be able to supply approved integration
-  settings without embedding credentials in code or exposing them to the
-  browser. Required settings and approval process are **NEEDS CLARIFICATION**.
+- **FR-001**: Accept a manually entered synthetic issue ID and retrieve only
+  fixture data through a mock Jira interface; no real Jira request is allowed.
+- **FR-002**: Display available issue summary, status, description, and
+  synthetic source reference read-only. Mark missing values; do not generate
+  AI summaries or invent content. Use the source summary field as the mock
+  page title when available, otherwise visibly mark the title missing.
+- **FR-003**: Require explicit user confirmation of the displayed preview and
+  predefined mock destination before simulated page creation. A preview with a
+  missing title cannot be confirmed; other missing fields remain marked.
+- **FR-004**: Create only a simulated page in the predefined mock destination
+  using the reviewed snapshot; do not connect to, write to, or publish in a
+  real Confluence instance.
+- **FR-005**: Record minimal synthetic operation metadata: operation ID,
+  preview ID, mock owner ID, status, simulated page reference when known, and a
+  safe error category when applicable. Authorized learners can inspect status.
+- **FR-006**: Treat confirmation of the same preview as the same operation,
+  including concurrent confirmations; return its existing outcome or status
+  rather than creating another simulated page. A new preview is a separate
+  operation only when the learner explicitly confirms it.
+- **FR-007**: Use mock authentication and authorization for preview,
+  confirmation, and operation access. Deny unauthorized requests without
+  disclosing another mock user's preview or operation.
+- **FR-008**: Surface invalid input, simulated access failures, service
+  failures, rate limits, and uncertain outcomes accurately; do not expose
+  secrets or claim a simulated page was created without evidence.
+- **FR-009**: Use synthetic fixtures and a predefined mock destination only.
+  Do not configure or use real credentials, service URLs, or external
+  integrations.
+- **FR-010**: Model pending, succeeded, failed, and uncertain states. Reconcile
+  uncertain outcomes only with evidence from the mock; never blindly retry
+  simulated writes. Do not equate this mock behavior with live-service
+  idempotency or recovery guarantees.
 
 ### Non-Functional Requirements
 
-- **NFR-001 Security**: Follow the constitution's secret handling, access
-  control, parameterized-query, and approved encryption requirements. Never
-  log tokens, authentication headers, or sensitive Jira/Confluence content.
-- **NFR-002 Reliability**: Make outcomes accurate and recoverable; handle
-  rate limits and integration failures explicitly. Do not blindly retry
-  non-idempotent writes.
-- **NFR-003 Testing**: Use repeatable, isolated tests with synthetic data and
-  mocked external services; live tests require approval and a safe environment.
-- **NFR-004 Usability**: Show loading, empty, success, failure, and uncertain
-  states clearly. Accessibility requirements are **NEEDS CLARIFICATION**.
-- **NFR-005 Maintainability**: Document setup, approved configuration, API
-  contracts, migrations, tests, limitations, and recovery procedures.
-- **NFR-006 Privacy**: Retain only approved data for an approved duration.
-  Classification, retention, and deletion rules are **NEEDS CLARIFICATION**.
-- **NFR-007 Performance**: Targets for response time, volume, and availability
-  are **NEEDS CLARIFICATION**; no numerical target is assumed.
+- **NFR-001 Security and privacy**: Use synthetic data only. Follow the
+  constitution's applicable secret, authorization, logging, parameterized
+  query, and data-protection constraints. Do not treat mock auth as production
+  security or expose sensitive content or secrets in logs.
+- **NFR-002 Reliability**: Make simulated outcomes accurate; demonstrate
+  duplicate prevention for repeated and concurrent confirmations. Do not
+  automatically retry uncertain writes.
+- **NFR-003 Testing**: Use isolated, repeatable unit and integration tests with
+  synthetic data, mock external services, and no real credentials.
+- **NFR-004 Usability**: Show loading, preview, success, failure, and uncertain
+  states clearly. Formal accessibility and browser support targets are deferred.
+- **NFR-005 Maintainability**: Document local setup, mock behavior, migrations,
+  testing, and known limitations; keep specifications and code consistent.
+- **NFR-006 Data**: Persist only the minimal synthetic operation metadata
+  listed in FR-005. Reviewed synthetic content is held temporarily for the
+  preview and mock operation; no production retention policy is implied.
+- **NFR-007 Performance**: No performance, availability, or operational SLA
+  targets are set for this learning prototype.
 
-## Key Entities and Proposed Data Model
+## Key Entities and Data Model
 
-These are conceptual entities, not a finalized database schema. Storage of
-issue or preview content is subject to approved classification and retention.
+This is a conceptual model, not an implementation schema.
 
-| Entity | Proposed attributes | Relationship |
+| Entity | Learning-prototype attributes | Relationship |
 |---|---|---|
-| User | Internal identifier; authorization context | Requests previews and operations; identity model is unresolved. |
-| Issue reference | Issue identifier; source reference | Identifies the source of a preview. |
-| Preview | Identifier; issue reference; proposed title and reviewed fields; missing-field indicators | Belongs to a requesting user and may be used for a creation operation. |
-| Creation operation | Identifier; preview reference; requester; status; request correlation; safe error category | Refers to one preview and at most one known created page. |
-| Page reference | External page identifier or link | Associated with a successful creation operation. |
-| Integration configuration | References to approved source and destination settings and secret configuration | Administrator-managed; credentials are not stored in ordinary application records. |
+| Mock user | Synthetic identifier and mock authorization | Owns previews and operations. |
+| Synthetic issue | Fixture ID, source fields, and synthetic reference | Source for a read-only preview. |
+| Preview | ID, mock owner, immutable synthetic field snapshot, mock destination | One preview maps to at most one operation. |
+| Mock operation | Operation ID, preview ID, owner, status, simulated page reference, safe error category | Tracks one confirmed preview. |
+| Mock page | Synthetic reference and reviewed content | Created only in the simulated destination. |
 
-Proposed operation states are pending, succeeded, failed, and uncertain. State
-transitions, reconciliation, concurrency controls, and retention require further
-design and approval.
+Preview and page content are synthetic and temporary; persisted operation
+records contain only the minimal metadata in FR-005. State storage and
+cross-process concurrency details belong in a later technical plan.
 
 ## Success Criteria
 
-These are proposed example acceptance checks, not approved production targets:
+- **SC-001**: A valid synthetic issue preview shows its available fields,
+  identifies missing values, and creates zero simulated pages.
+- **SC-002**: One explicitly confirmed valid preview creates exactly one
+  simulated page with the reviewed content and a synthetic source reference.
+- **SC-003**: Repeated and concurrent confirmations for one preview create no
+  additional simulated pages; uncertain outcomes are not blindly retried.
+- **SC-004**: Tests distinguish pending, succeeded, failed, and uncertain
+  operations and reject unauthorized access without returning protected data.
+- **SC-005**: Tests use mocks and synthetic data; authorized previews may
+  display their synthetic source fields, while unauthorized responses and
+  logs do not disclose protected content or credentials.
+- **SC-006**: Tests exercise simulated failure, rate limiting, lost response,
+  and interruption without a success-shaped result or a blind duplicate write.
 
-- **SC-001**: In a synthetic test with one accessible issue, the preview shows
-  all available proposed fields and the source reference; no page is created.
-- **SC-002**: In a synthetic confirmed creation, exactly one page is created
-  with the reviewed content and source reference, and its reference is shown.
-- **SC-003**: Repeated and concurrent confirmations for the same operation
-  produce no additional page; an indeterminate outcome is not blindly retried.
-- **SC-004**: Tested invalid input, unauthorized access, and integration
-  failures are surfaced accurately without a success-shaped response.
-- **SC-005**: Routine tests use synthetic data and mocks, and tested logs and
-  responses do not expose credentials or sensitive source content.
+## UI Screens
 
-## Proposed UI Screens
+1. **Issue selection and preview**: Manual issue ID input, read-only synthetic
+   fields, missing indicators, mock destination, and loading/error states.
+2. **Confirmation**: Review of the exact snapshot and mock destination, an
+   explicit simulated-create action, and a cancel action.
+3. **Operation result**: Pending, success, failure, or uncertain status and a
+   simulated page reference when known.
 
-1. **Issue selection and preview**: An issue-identifier input, preview action,
-   source fields, missing-information indicators, and loading/error states.
-   Viewing a preview does not create a page.
-2. **Confirmation**: The proposed destination and reviewed content, an explicit
-   create action, and a way to return without creating. The destination is
-   shown only when approved and configured.
-3. **Operation result**: Pending, success, failure, or uncertain status;
-   page reference when known; safe next-step guidance.
+## Proposed Application API Endpoints
 
-Actual navigation, accessibility, editing behavior, and visual design require
-project-owner approval.
+These are illustrative application interfaces, not Jira or Confluence
+endpoints; detailed payloads, validation, status codes, and error formats are
+to be specified during planning.
 
-## Proposed API Endpoints
-
-These are illustrative application API shapes, **not approved contracts or
-Jira/Confluence endpoints**. Authorization, request/response details, status
-codes, and error formats require design and approval.
-
-| Method and path | Proposed purpose |
+| Method and path | Purpose |
 |---|---|
-| `POST /api/previews` | Accept an issue identifier and return a preview or a safe error. |
-| `POST /api/operations` | Explicitly confirm a preview for page creation, with an operation correlation identifier for safe repeat handling. |
-| `GET /api/operations/{operationId}` | Return an authorized operation's status and known page reference. |
+| `POST /api/previews` | Validate a manually entered synthetic issue ID and return an authorized read-only preview. |
+| `POST /api/operations` | Explicitly confirm an authorized preview, using its identity to prevent duplicate simulated creation. |
+| `GET /api/operations/{operationId}` | Return an authorized mock operation's status and known simulated page reference. |
 
-## Technology Constraints and Implementation Choices
+## Technology Constraints
 
-The user-specified stack, also recorded in the constitution, is React 18 with
-Vite for the frontend, Node.js with Express for the backend, PostgreSQL 15
-running locally through Docker, and Docker Compose for local infrastructure.
-The endpoint and data-model sections are proposals, not additional approved
-technology or design decisions. Detailed design belongs in a later plan.
+The constitution specifies React 18 and Vite, Node.js and Express,
+PostgreSQL 15 running locally through Docker, and Docker Compose for local
+infrastructure. The application remains separate from unrelated projects.
+Detailed implementation, runtime versions, and schema design belong in a
+later plan and do not change these constraints.
 
-## Assumptions, Scope Boundaries, and Open Decisions
+## Out of Scope and Remaining Approvals
 
-### Proposed Assumptions Requiring Approval
+- Real Jira/Confluence connections, publishing, credentials, permissions, and
+  production authentication or authorization.
+- Production deployment, data classification and retention policy, encryption
+  settings, performance targets, availability, and operational SLAs.
+- Search, bulk processing, scheduled synchronization, editing pages, changing
+  Jira issues, AI summaries, rich-content conversion, and attachments.
 
-- One explicitly selected issue is summarized into one newly created page.
-- Users review the preview before creation; the example does not automatically
-  publish pages or modify Jira issues.
-- Routine development uses synthetic issues and mocked integrations.
-
-### Proposed Out of Scope for This Example
-
-Bulk processing, scheduled synchronization, editing existing pages, and
-automatic Jira changes are not part of this illustrative workflow. These are
-proposed boundaries, not statements about the project's eventual scope.
-
-### Needs Clarification
-
-- Actual business goals, target users, workflows, page content, and destination.
-- Jira and Confluence deployment types, approved integration methods,
-  configuration, authentication, and least-privilege permissions.
-- Application authentication, authorization, roles, and ownership rules.
-- Whether a changed issue requires a new preview before confirmation.
-- How uncertain writes are reconciled and when an authorized retry is allowed.
-- Data classification, what may be stored, retention, deletion, and approved
-  encryption settings.
-- Accessibility, performance, availability, and operational support targets.
-
-No actual credentials, service URLs, mailbox or user identities, permissions,
-or integration configuration values are assumed.
+Project-owner ratification of the constitution remains open. Any production
+business requirements, real integration, security and data-handling policies,
+accessibility/support targets, deployment design, and live-test approvals
+require separate owner decisions. Mock behavior is not evidence that these
+production decisions have been made or controls verified.
