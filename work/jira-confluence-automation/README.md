@@ -66,6 +66,39 @@ try {
 ```
 
 The SQL test rolls back its synthetic test data. Close the test PowerShell
-session afterwards to discard its environment variables. The backend has no
-application database connection and does not contact Jira or Confluence.
-Backend setup and tests are documented in [backend/README.md](./backend/README.md).
+session afterwards to discard its environment variables.
+
+## Repository integration test
+
+Use a fresh PowerShell session to create another isolated project. Change
+port 55432 if it is in use. The test uses its own explicit connection variables,
+does not touch the development database, and rolls back its synthetic rows.
+
+```powershell
+$id = [guid]::NewGuid().ToString('N').Substring(0, 12)
+$project = 't004-' + $id
+$env:POSTGRES_USER = 't004_test_user'
+$env:POSTGRES_DB = 't004_test_' + $id
+$env:POSTGRES_PASSWORD = [guid]::NewGuid().ToString('N')
+$env:POSTGRES_PORT = '55432'
+$env:T004_TEST_POSTGRES_HOST = '127.0.0.1'
+$env:T004_TEST_POSTGRES_PORT = $env:POSTGRES_PORT
+$env:T004_TEST_POSTGRES_USER = $env:POSTGRES_USER
+$env:T004_TEST_POSTGRES_PASSWORD = $env:POSTGRES_PASSWORD
+$env:T004_TEST_POSTGRES_DB = $env:POSTGRES_DB
+try {
+  docker compose -p $project up -d --wait db
+  if ($LASTEXITCODE -ne 0) { throw 'Database startup failed' }
+  Get-Content -Raw backend\migrations\001_operation_metadata.sql | docker compose -p $project exec -T db psql -v ON_ERROR_STOP=1 -U $env:POSTGRES_USER -d $env:POSTGRES_DB
+  if ($LASTEXITCODE -ne 0) { throw 'Migration failed' }
+  npm.cmd --prefix backend run test:db
+  if ($LASTEXITCODE -ne 0) { throw 'Repository integration test failed' }
+} finally {
+  docker compose -p $project stop db
+}
+```
+
+The isolated volume is preserved. Close the test session to discard its
+environment variables. The backend does not connect at startup or contact Jira
+or Confluence. Backend configuration and unit tests are documented in
+[backend/README.md](./backend/README.md).
