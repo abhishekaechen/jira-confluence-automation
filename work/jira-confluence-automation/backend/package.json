@@ -1,0 +1,19 @@
+{
+  "name": "jira-confluence-automation-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Backend scaffold for the Jira/Confluence Automation learning prototype",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test",
+    "test:db": "node --test tests/integration/operation-repository.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "5.3.0",
+    "pg": "8.23.1"
+  }
+}
